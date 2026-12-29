@@ -10,9 +10,9 @@ check-in flow).
 | **Community upload** — Wall of Fame | Anyone | the site's "Upload It" button → `api/submit.js` | queued in `wall.json` |
 | **Moderate** — approve/reject community photos | You (PIN) | `/moderate` | `api/moderate.js` | `wall.json` |
 
-The homepage shows real `feed.json` posts in **Daily Drop** (falling back to the
-`content.js` samples until you post), and **approved** `wall.json` photos on the
-**Wall of Fame**. Images are downscaled on-device before upload (longest side
+The homepage shows `feed.json` posts (**Daily Drop** in the post app) under
+**Everybody so far**, and **approved** `wall.json` photos on the **Wall of
+Fame**. A time label of "TODAY" turns into the real date the next day. Images are downscaled on-device before upload (longest side
 ≤1600px, JPEG) so requests stay small and storage stays cheap.
 
 ---
@@ -73,7 +73,7 @@ Both are PIN-gated (`/api/manage`) and go live in ~30s. (You can also edit
 `feed.json` on GitHub by hand, but the app is safer — it can't break the JSON.)
 
 **Community uploads (Wall of Fame):**
-- Visitors tap **"Got a Photo With Me? Upload It"** on the site, add their photo
+- Visitors tap **"Got one with me? Add it"** or **"Add your photo"** on the site, add their photo
   + name + where you met, and submit. It goes to the **queue** (not shown yet).
 - You open **`/moderate`**, review pending photos, and **Approve** (shows on the
   wall) or **Reject** (deleted from storage). Approved photos appear on the Wall

@@ -1,50 +1,46 @@
-# Take a Selfie with Dougie — @dug3fresh
+# Dougie Was Here — @dug3fresh
 
-A mobile-first landing page / social funnel for a 60-day Southeast Asia travel
-series. Single static page — no build step, no framework, no runtime network
-calls. Edit, drag to a host, done.
+Selfies with the people Dougie meets, stuck up like stickers. The main action is
+following @dug3fresh on Instagram; people who took a photo with him can add
+theirs. One static page, no build step, no framework.
 
 ## Files
 
 | File | What it is |
 |---|---|
 | `index.html` | The whole page (HTML + CSS + JS, self-contained). You rarely touch this. |
-| `content.js` | Feed, wall, QR target, and the **fallback** location/live status. |
-| `location.json` | **Your daily location + live status** — rewritten by your phone shortcut (see below). |
+| `content.js` | Settings: location wording, QR target, social links, and the five photos around the headline. |
+| `location.json` | **Where you are** — rewritten by the check-in app or phone shortcut (see below). |
+| `feed.json` / `wall.json` | Your posts / other people's photos — written by the apps, not by hand. |
 | `vendor/qrcode.js` | Vendored MIT QR-code library (client-side QR, no external API). |
-| `photos/` | Drop your real photos here (create the folder when you have some). |
+| `photos/` | Small copies of the headline photos, plus `share.jpg` (link preview image). |
 
 ## Updating content
 
-Open **`content.js`** and edit the plain JS object:
+Photos and location come from the phone apps, so you rarely edit files. In
+**`content.js`** you can change:
 
-- **Go live / not live** — `config.isLive: true` shows the pink "LIVE IN ASIA"
-  badge; `false` shows the amber "ON THE MOVE" badge.
-- **Change location** — `config.currentLocation: "Chiang Mai, Thailand"`.
-- **Point the QR somewhere else** — `config.qrTarget`. The QR redraws itself
-  from this value; nothing to regenerate.
-- **Add a daily selfie** — copy the top block in `drops`, edit the fields, put
-  it first (newest first). Set `image` to a photo path (`"photos/wat-arun.jpg"`)
-  or a URL. Leave `image: ""` to show a labelled placeholder tile.
-- **Add a community photo** — same idea in `wall`. `h` sets the tile height
-  (px) for the masonry look.
-
-No build, no reload gymnastics — save the file and refresh the page.
+- **The photos around the headline** — `hero`. Hand-picked on purpose: new posts
+  never appear there by themselves, so family and kids stay out of it. Each one
+  points at a post `id` in `feed.json`; delete that post and it leaves the top too.
+- **The location wording** — `liveLine`, `moveLine`, `staleLine`, and
+  `staleAfterDays` (how long until "Right now I'm in" becomes "Last seen in").
+- **Where the QR code goes** — `config.qrTarget`. It redraws itself.
 
 ## Updating your location (daily)
 
-Location and live status live in **`location.json`**, separate from the rest so
-you can change them safely from your phone:
+Location lives in **`location.json`**, separate from the rest so you can change
+it safely from your phone:
 
 ```json
 { "city": "Chiang Mai, Thailand", "live": true, "updated": "2026-08-21" }
 ```
 
-The page fetches this on load and it overrides the fallback in `content.js`.
-`live: true` shows the pink "LIVE IN ASIA" badge; `false` shows amber "ON THE
-MOVE". `updated` is just for your own reference.
+- `live: true` → "Right now I'm in"; `false` → "On the move from".
+- `updated` is the check-in date. Once it's more than 14 days old the page says
+  "Last seen in" and shows the date, so an old check-in stops reading as live.
 
-Two ways to change it:
+Three ways to change it:
 
 1. **From github.com on your phone** — open `location.json`, tap the pencil,
    edit the city, commit. Vercel auto-deploys in ~30s.
@@ -80,17 +76,18 @@ It's static files, so drop the folder on any static host:
 Real photo uploads are wired up via Vercel Blob + serverless functions — see
 **[UPLOADS.md](UPLOADS.md)**:
 
-- **Post a Selfie** (`/post`) — your own photos into the Daily Drop feed (PIN).
-- **Community uploads** — the public "Upload It" button; submissions queue up
+- **Post a Selfie** (`/post`) — your own photos. "Daily Drop" in the app is
+  "Everybody so far" on the page (PIN).
+- **Community uploads** — the public "Add your photo" button; submissions queue up
   and appear on the Wall of Fame after you approve them at **`/moderate`**.
 
-The homepage shows real `feed.json` posts and approved `wall.json` photos,
-falling back to the `content.js` samples until there are real ones.
+The homepage shows `feed.json` posts (the headline photos wait behind the "more"
+sticker so they do not repeat) and approved `wall.json` photos.
 
 ## Notes / credits
 
-- Fonts (Anton, Space Grotesk) load from Google Fonts; the page falls back to
-  system fonts if offline.
+- Fonts (Dela Gothic One, Sedgwick Ave, Be Vietnam Pro) load from Google Fonts
+  and all cover Vietnamese. The private app pages still use Anton and Space Grotesk.
 - Brand icons are inline SVG (Simple Icons paths); UI icons are inline
   Lucide-style SVG. No icon CDN.
 - QR generation: `qrcode-generator` by Kazuhiko Arase (MIT).

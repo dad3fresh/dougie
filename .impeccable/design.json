@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T00:00:00Z",
+  "title": "Design System: Dougie Was Here",
+  "extensions": {
+    "colorMeta": {
+      "wall": {
+        "role": "primary",
+        "displayName": "Tram Green",
+        "canonical": "#12b873",
+        "tonalRamp": [
+          "#103c2a",
+          "#0c794b",
+          "#11b16e",
+          "#16e48e",
+          "#4aeda9",
+          "#7df2c1",
+          "#b5f8dc",
+          "#ebfaf3"
+        ]
+      },
+      "yellow": {
+        "role": "primary",
+        "displayName": "Sticker Yellow",
+        "canonical": "#ffe11f",
+        "tonalRamp": [
+          "#413a0b",
+          "#857300",
+          "#c2a800",
+          "#fad800",
+          "#ffe438",
+          "#ffec70",
+          "#fff4ad",
+          "#fbf9e9"
+        ]
+      },
+      "blue": {
+        "role": "secondary",
+        "displayName": "Cobalt",
+        "canonical": "#1f35e0",
+        "tonalRamp": [
+          "#12173b",
+          "#101c74",
+          "#1828aa",
+          "#1e34dc",
+          "#5061e7",
+          "#828eee",
+          "#b7bef5",
+          "#ebedf9"
+        ]
+      },
+      "pink": {
+        "role": "secondary",
+        "displayName": "Hoodie Pink",
+        "canonical": "#ff5cab",
+        "tonalRamp": [
+          "#410b25",
+          "#850040",
+          "#c2005e",
+          "#fa0079",
+          "#ff3898",
+          "#ff70b5",
+          "#ffadd5",
+          "#fbe9f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#07150e",
+        "tonalRamp": [
+          "#193426",
+          "#216342",
+          "#309161",
+          "#3ebb7d",
+          "#6acd9c",
+          "#94dbb8",
+          "#c2ebd6",
+          "#eef7f2"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#616161",
+          "#7d7d7d",
+          "#9c9c9c",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "meta": {
+        "role": "neutral",
+        "displayName": "Meta Green",
+        "canonical": "#2c5a43",
+        "tonalRamp": [
+          "#1d2f26",
+          "#2c5942",
+          "#408261",
+          "#52a87d",
+          "#79be9c",
+          "#9fd0b8",
+          "#c8e4d6",
+          "#eff5f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The site name."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "marker": {
+        "displayName": "Marker",
+        "purpose": "City and short sticker notes."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Photo captions."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything else."
+      }
+    },
+    "shadows": [
+      {
+        "name": "stuck",
+        "value": "0 1px 1px rgba(3,42,24,.4), 0 7px 16px rgba(3,42,24,.26)",
+        "purpose": "Every sticker and button."
+      },
+      {
+        "name": "lifted",
+        "value": "0 2px 2px rgba(3,42,24,.3), 0 14px 26px rgba(3,42,24,.32)",
+        "purpose": "Button hover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "slap",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Stickers landing, straightening and lifting."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "grid-3",
+        "value": "700px"
+      },
+      {
+        "name": "split",
+        "value": "900px"
+      },
+      {
+        "name": "fame-split",
+        "value": "1000px"
+      },
+      {
+        "name": "grid-4",
+        "value": "1050px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Follow button",
+      "kind": "button",
+      "refersTo": "button-follow",
+      "description": "Main action.",
+      "html": "<button class=\"ds-follow\">Follow @dug3fresh</button>",
+      "css": ".ds-follow{min-height:58px;padding:12px 24px;border:5px solid #fff;border-radius:18px;background:#ffe11f;color:#07150e;font:700 18px/1.2 'Be Vietnam Pro',sans-serif;box-shadow:0 1px 1px rgba(3,42,24,.4), 0 7px 16px rgba(3,42,24,.26);transform:rotate(-1deg);transition:transform .3s cubic-bezier(.16,1,.3,1)} .ds-follow:hover{transform:translateY(-3px)} .ds-follow:active{transform:none} .ds-follow:focus-visible{outline:3px solid #07150e;outline-offset:4px}"
+    },
+    {
+      "name": "Add photo button",
+      "kind": "button",
+      "refersTo": "button-add",
+      "description": "Opens the upload form.",
+      "html": "<button class=\"ds-add\">Add your photo</button>",
+      "css": ".ds-add{min-height:58px;padding:12px 24px;border:5px solid #fff;border-radius:18px;background:#ff5cab;color:#07150e;font:700 18px/1.2 'Be Vietnam Pro',sans-serif;box-shadow:0 1px 1px rgba(3,42,24,.4), 0 7px 16px rgba(3,42,24,.26);transform:rotate(-1deg);transition:transform .3s cubic-bezier(.16,1,.3,1)} .ds-add:hover{transform:translateY(-3px)} .ds-add:active{transform:none} .ds-add:focus-visible{outline:3px solid #07150e;outline-offset:4px}"
+    },
+    {
+      "name": "Photo sticker",
+      "kind": "card",
+      "refersTo": "photo-sticker",
+      "description": "One selfie with caption, place and date.",
+      "html": "<figure class=\"ds-shot\"><div class=\"ds-ph\"></div><figcaption>Coco from Hong Kong!</figcaption></figure>",
+      "css": ".ds-shot{width:180px;margin:0;padding:7px 7px 12px;background:#fff;border-radius:12px;box-shadow:0 1px 1px rgba(3,42,24,.4), 0 7px 16px rgba(3,42,24,.26);transform:rotate(-1.6deg);color:#07150e;font:400 18px/1.25 'Sedgwick Ave',cursive} .ds-shot:hover{transform:none} .ds-ph{aspect-ratio:3/4;border-radius:7px;background:#dfeee6;margin-bottom:9px}"
+    },
+    {
+      "name": "Location sticker",
+      "kind": "custom",
+      "description": "Name tag with the live city.",
+      "html": "<div class=\"ds-tag\"><p>Right now I'm in</p><b>Đà Nẵng, Vietnam</b></div>",
+      "css": ".ds-tag{display:inline-block;padding:5px;background:#fff;border-radius:16px;box-shadow:0 1px 1px rgba(3,42,24,.4), 0 7px 16px rgba(3,42,24,.26);transform:rotate(-2.5deg);text-align:center} .ds-tag p{margin:0;padding:7px 14px;border-radius:12px 12px 0 0;background:#1f35e0;color:#fff;font:700 15px/1.3 'Be Vietnam Pro',sans-serif} .ds-tag b{display:block;padding:9px 14px;color:#07150e;font:400 30px/1.1 'Sedgwick Ave Display',cursive}"
+    },
+    {
+      "name": "Text input",
+      "kind": "input",
+      "description": "Upload form field.",
+      "html": "<input class=\"ds-in\" aria-label=\"Your name\">",
+      "css": ".ds-in{min-height:50px;padding:10px 14px;border:2px solid #5d7b6c;border-radius:12px;background:#fff;color:#07150e;font:500 17px 'Be Vietnam Pro',sans-serif} .ds-in:focus-visible{outline:3px solid #1f35e0;outline-offset:1px;border-color:#1f35e0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sticker Wall",
+    "overview": "The page is a painted wall that Dougie's selfies get slapped on. It takes its form from the die-cut stickers he hands out: white edge, black lettering, slightly crooked, pressed flat. The wall is one loud flat colour so faces stand out against it.",
+    "keyCharacteristics": [
+      "One saturated green wall; cobalt marks the visitors' part",
+      "White die-cut edge on every object",
+      "Small tilts, soft contact shadows",
+      "Marker handwriting for people and places only"
+    ],
+    "rules": [
+      {
+        "name": "The Die-Cut Rule",
+        "body": "Anything stuck to the wall has a white edge, a small tilt and a soft contact shadow. Text and links sit straight on the wall.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Yellow Rule",
+        "body": "Yellow is for following on Instagram, plus the live dot. Nothing else gets it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Handwriting Rule",
+        "body": "Marker faces are for what a person would write by hand: names, places, captions, short sticker notes. Never instructions or body text.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep stickers between 0.7 and 3 degrees of tilt in the photo grid and up to 8 degrees around the headline.",
+      "Do use pink for adding a photo, opening more, and the QR sticker.",
+      "Do pick headline photos by hand in `content.js`.",
+      "Do test new faces with Đà Nẵng before using them."
+    ],
+    "donts": [
+      "Don't use cream with black and red; that is thefresh.life.",
+      "Don't bring back neon on black, glows or radar rings on the main page.",
+      "Don't enlarge or feature a photo automatically.",
+      "Don't cover faces with the headline or the location sticker."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "d121ded950674b4eec8dcbbf48d6dd73bbe44b8f701a15f09c823efbe86d9a87"
+  }
+}

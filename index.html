@@ -2,402 +2,329 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Take a Selfie with Dougie · @dug3fresh</title>
-<meta name="description" content="60 days across Southeast Asia, live. Catch me on the street, grab a selfie, get featured. Follow @dug3fresh.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dougie Was Here · @dug3fresh</title>
+<meta name="description" content="Selfies with the people I meet. If we took one together, add yours to the wall. Follow @dug3fresh on Instagram.">
 <link rel="canonical" href="https://dougiewashere.com/">
 
 <!-- Social share preview -->
-<meta property="og:title" content="Take a Selfie with Dougie · @dug3fresh">
-<meta property="og:description" content="60 days, one backpack, no fixed plan. Southeast Asia, live.">
+<meta property="og:title" content="Dougie Was Here">
+<meta property="og:description" content="Selfies with the people I meet. If we took one together, add yours to the wall.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dougiewashere.com/">
-<meta name="theme-color" content="#0a0a0c">
+<meta property="og:image" content="https://dougiewashere.com/photos/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dougie Was Here, with selfies stuck up like stickers on a green wall">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12b873">
 
-<!-- Fonts (soft dependency — page degrades to system fonts if offline) -->
+<!-- All three fonts include Vietnamese, so names like Đà Nẵng render properly. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700&family=Dela+Gothic+One&family=Sedgwick+Ave&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    --bg:#0a0a0c; --bg2:#131316; --card:#18181c; --line:#26262c;
-    --pink:#ff2ec4; --cyan:#00f0ff; --amber:#ff9c3d;
-    --text:#f5f5f2; --muted:#9c9ca6;
-    --fd:'Anton', Impact, sans-serif;
-    --fb:'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --wall:#12b873; --ink:#07150e; --paper:#fff;
+    --yellow:#ffe11f; --blue:#1f35e0; --pink:#ff5cab;
+    --display:'Dela Gothic One', 'Arial Black', sans-serif;
+    --marker:'Sedgwick Ave Display', 'Comic Sans MS', cursive;
+    --hand:'Sedgwick Ave', 'Comic Sans MS', cursive;
+    --body:'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --stuck:0 1px 1px rgba(3,42,24,.4), 0 7px 16px rgba(3,42,24,.26);
+    --slap:cubic-bezier(.16,1,.3,1);
+    --gutter:clamp(18px,5vw,64px);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0; background:var(--bg); color:var(--text);
-    font-family:var(--fb); min-height:100vh; overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; scrollbar-color:var(--ink) var(--wall)}
+  body{margin:0; background:var(--wall); color:var(--ink); font:500 17px/1.5 var(--body);
+    overflow-x:clip; -webkit-font-smoothing:antialiased}
+  ::selection{background:var(--yellow); color:var(--ink)}
+  img{display:block; max-width:100%}
+  h1,h2,p,figure,ul{margin:0; padding:0}
+  ul{list-style:none}
+  [hidden]{display:none !important}
+  a{color:inherit; text-decoration-thickness:2px; text-underline-offset:4px}
+  button{font:inherit; color:inherit; cursor:pointer}
+  :focus-visible{outline:3px solid var(--ink); outline-offset:4px}
+  svg{display:block; width:100%; height:100%}
+  .icon{display:inline-block; flex:none; width:22px; height:22px}
+
+  /* Everything stuck to the wall shares this: white die-cut edge + soft shadow. */
+  .sticker{background:var(--paper); box-shadow:var(--stuck); transform:rotate(var(--tilt,0deg))}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:11px; min-height:58px;
+    padding:12px 24px; border:5px solid var(--paper); border-radius:18px; background:var(--yellow);
+    color:var(--ink); font-weight:700; font-size:18px; line-height:1.2; text-decoration:none; text-align:center;
+    box-shadow:var(--stuck); transform:rotate(var(--tilt,0deg));
+    transition:transform .3s var(--slap), box-shadow .3s var(--slap)}
+  .btn:hover{transform:rotate(0deg) translateY(-3px); box-shadow:0 2px 2px rgba(3,42,24,.3), 0 14px 26px rgba(3,42,24,.32)}
+  .btn:active{transform:rotate(0deg) translateY(0); box-shadow:0 1px 2px rgba(3,42,24,.5)}
+  .btn:disabled{opacity:.6; cursor:progress; transform:none}
+  .btn-pink{background:var(--pink)}
+  .textlink{background:none; border:0; padding:12px 4px; font-weight:700; text-decoration:underline;
+    text-decoration-thickness:2px; text-underline-offset:5px}
+  .textlink:hover{text-decoration-thickness:4px}
+
+  /* ── Top ── */
+  .top{position:relative; overflow-x:clip; max-width:1320px; margin:0 auto; padding:22px var(--gutter) 60px;
+    display:grid; grid-template-columns:minmax(0,1fr)}
+  h1{position:relative; z-index:6; justify-self:center; font:400 clamp(40px,13.6vw,82px)/.98 var(--display);
+    letter-spacing:-.02em; text-align:center; transform:rotate(-3deg);
+    filter:drop-shadow(0 1px 1px rgba(3,42,24,.45)) drop-shadow(0 7px 9px rgba(3,42,24,.28))}
+  /* Die-cut contour: a fat white stroke behind the letters. */
+  h1 span{position:relative; display:block; isolation:isolate; white-space:nowrap}
+  h1 span::before{content:attr(data-t); position:absolute; inset:0; z-index:-1; color:var(--paper);
+    -webkit-text-stroke:.3em var(--paper); stroke-linejoin:round; paint-order:stroke fill}
+  h1 span + span{margin-top:-.03em}
+
+  .pile{position:relative; height:min(82vw,400px); margin:-12px auto 0; width:100%; max-width:440px}
+  .pile figure{position:absolute; padding:6px; border-radius:12px; width:var(--w); left:var(--x); top:var(--y);
+    z-index:var(--z,1); transition:transform .45s var(--slap)}
+  .pile img{width:100%; aspect-ratio:3/4; object-fit:cover; object-position:var(--focus,50% 60%); border-radius:7px; background:#0c8c57}
+  .pile figure:nth-child(1){--w:43%; --x:28%; --y:6%;  --tilt:2deg;  --z:3}
+  .pile figure:nth-child(2){--w:35%; --x:-2%; --y:3%;  --tilt:-7deg; --z:2}
+  .pile figure:nth-child(3){--w:35%; --x:67%; --y:4%;  --tilt:8deg;  --z:2}
+  .pile figure:nth-child(4){--w:34%; --x:0%;  --y:46%; --tilt:5deg;  --z:4}
+  .pile figure:nth-child(5){--w:34%; --x:66%; --y:47%; --tilt:-6deg; --z:4}
+
+  /* Name-tag sticker with the live location written on it. */
+  .tag{position:absolute; z-index:7; left:50%; bottom:-6%; width:max-content; min-width:180px; max-width:min(88%,360px);
+    border-radius:16px; padding:5px; transform:translateX(-50%) rotate(-2.5deg); text-align:center}
+  .tag-in{border-radius:12px; overflow:hidden; background:var(--blue); color:var(--paper)}
+  .tag-line{display:flex; align-items:center; justify-content:center; gap:8px; padding:7px 14px 6px; font-weight:700; font-size:15px; line-height:1.3}
+  .tag-dot{width:10px; height:10px; border-radius:50%; background:var(--yellow); flex:none}
+  .tag-city{background:var(--paper); color:var(--ink); font:400 30px/1.1 var(--marker); padding:9px 14px 10px; overflow-wrap:anywhere; text-wrap:balance}
+  .tag-city.long{font-size:24px}
+  .tag-note{padding:5px 14px 7px; font-size:14px; line-height:1.35; overflow-wrap:anywhere}
+
+  .say{position:relative; z-index:6; text-align:center; margin-top:40px; display:grid; justify-items:center; gap:18px}
+  .say p{max-width:34ch; font-size:18px; text-wrap:balance}
+  .say .btn{--tilt:-1deg}
+  .act{display:flex; align-items:center; justify-content:center; gap:12px}
+  .act .btn{padding-inline:clamp(12px,4.6vw,24px)}
+  @media (max-width:359px){.act .btn .icon{display:none}}
+  .say .textlink{margin-top:-8px}
+
+  @media (min-width:900px){
+    .top{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); grid-template-rows:1fr auto auto 1fr; column-gap:clamp(16px,3vw,48px);
+      min-height:min(100svh,820px); padding-top:36px; padding-bottom:64px}
+    h1{grid-column:1; grid-row:2; justify-self:start; text-align:left; font-size:clamp(66px,7.9vw,108px); margin-right:-2em}
+    .pile{grid-column:2; grid-row:1 / -1; align-self:center; max-width:none; margin:0; height:min(56vw,690px)}
+    .pile figure{padding:9px; border-radius:16px}
+    .pile img{border-radius:9px}
+    .pile figure:nth-child(1){--w:41%; --x:29%; --y:21%}
+    .pile figure:nth-child(2){--w:32%; --x:3%;  --y:-1%}
+    .pile figure:nth-child(3){--w:33%; --x:66%; --y:1%}
+    .pile figure:nth-child(4){--w:32%; --x:3%;  --y:55%}
+    .pile figure:nth-child(5){--w:32%; --x:67%; --y:53%}
+    .tag{bottom:1%; min-width:290px}
+    .tag-city{font-size:44px}
+    .tag-city.long{font-size:30px}
+    .say{grid-column:1; grid-row:3; justify-items:start; text-align:left; margin-top:54px}
+    .say p{font-size:20px}
   }
-  ::selection{background:var(--pink); color:var(--bg)}
-  a{color:inherit}
-  img{max-width:100%}
 
-  /* Icon plumbing: [data-icon] spans get an inline SVG injected by JS. */
-  [data-icon]{display:inline-flex; line-height:0}
-  [data-icon] svg{width:100%; height:100%; display:block}
-
-  @keyframes blinkDot{0%,100%{opacity:1}50%{opacity:.25}}
-  @keyframes radarPulse{0%{transform:translate(-50%,-50%) scale(.6);opacity:.55}100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
-  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  @keyframes spin{to{transform:rotate(360deg)}}
+  /* The one authored moment: stickers get slapped on, one after another. */
+  @media (prefers-reduced-motion:no-preference){
+    @keyframes slap{from{scale:1.12; rotate:5deg} to{scale:1; rotate:0deg}}
+    .pile figure, .tag{animation:slap .5s var(--slap) backwards; animation-delay:calc(var(--i,0) * 85ms + 80ms)}
+  }
   @media (prefers-reduced-motion:reduce){
-    *{animation-duration:.001ms !important; animation-iteration-count:1 !important}
     html{scroll-behavior:auto}
+    *{transition:none !important}
   }
 
-  /* ── Nav ── */
-  nav{
-    position:sticky; top:0; z-index:40; display:flex; align-items:center;
-    justify-content:space-between; padding:16px 20px;
-    background:rgba(10,10,12,.75); backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  /* ── Selfies ── */
+  .wrap{max-width:1320px; margin:0 auto; padding:0 var(--gutter)}
+  h2{font:400 clamp(32px,8.4vw,62px)/1.06 var(--display); letter-spacing:-.015em; text-wrap:balance}
+  .selfies{padding-top:36px; padding-bottom:84px}
+  .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 14px; margin-top:26px; align-items:start}
+  .shot{padding:7px 7px 0; border-radius:12px; min-width:0; transition:transform .45s var(--slap)}
+  .shot img{width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:7px; background:#dfeee6}
+  .shot figcaption{padding:9px 5px 12px}
+  .shot .cap{display:block; font:400 18px/1.25 var(--hand); overflow-wrap:anywhere}
+  .shot .meta{display:block; margin-top:6px; font-size:12.5px; line-height:1.35; font-weight:700; color:#2c5a43; overflow-wrap:anywhere}
+  .shot .date{display:block}
+  .shot:nth-child(5n+1){--tilt:-1.6deg}
+  .shot:nth-child(5n+2){--tilt:1.3deg}
+  .shot:nth-child(5n+3){--tilt:.7deg}
+  .shot:nth-child(5n+4){--tilt:-1.1deg}
+  .shot:nth-child(5n+5){--tilt:2deg}
+  .selfies .shot:nth-child(even){margin-top:22px; margin-bottom:-22px}
+  @media (hover:hover){.shot:hover, .pile figure:hover{transform:rotate(0deg) scale(1.03); z-index:8}}
+  /* Last sticker in the batch: opens the rest. */
+  .more{align-self:stretch; min-height:190px; margin:22px 0 -22px; padding:16px; border:6px solid var(--paper); border-radius:14px; background:var(--pink);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; --tilt:1.6deg; transition:transform .45s var(--slap)}
+  .more b{font:400 clamp(52px,15vw,92px)/1 var(--display)}
+  .more span{font:400 clamp(28px,8vw,42px)/1.1 var(--marker)}
+  .more:hover{transform:rotate(0deg) scale(1.03)}
+  .status{margin-top:24px; font-weight:700}
+  @media (min-width:700px){
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 24px}
+    .shot{padding:10px 10px 0; border-radius:15px}
+    .shot .cap{font-size:21px}
+    .shot .meta{font-size:13.5px}
   }
-  .wordmark{font-family:var(--fd); font-size:20px; letter-spacing:.5px}
-  .wordmark span{color:var(--pink)}
-  .nav-socials{display:flex; align-items:center; gap:14px}
-  .nav-socials a{color:var(--muted); width:18px; height:18px; transition:color .15s}
-  .nav-socials a:hover{color:var(--text)}
+  @media (min-width:1050px){.grid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:38px 30px}}
 
-  /* ── Hero ── */
-  .hero{position:relative; min-height:92vh; display:flex; flex-direction:column;
-    justify-content:center; padding:60px 24px 80px; overflow:hidden}
-  .radar-dot{position:absolute; top:50%; left:50%; width:14px; height:14px;
-    border-radius:50%; background:var(--cyan); transform:translate(-50%,-50%)}
-  .radar-ring{position:absolute; top:50%; left:50%; width:260px; height:260px;
-    border-radius:50%; border:1px solid var(--cyan);
-    transform:translate(-50%,-50%); animation:radarPulse 3s ease-out infinite}
-  .hero-inner{position:relative; z-index:2; max-width:640px; margin:0 auto;
-    text-align:center; display:flex; flex-direction:column; align-items:center; gap:22px}
+  /* ── Wall of Fame ── */
+  .fame{background:var(--blue); color:var(--paper); padding:68px 0 78px}
+  .fame :focus-visible{outline-color:var(--yellow)}
+  .fame .intro{max-width:50ch; margin-top:14px; font-size:18px}
+  .shot{color:var(--ink)}
+  .slot{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; width:100%; min-height:210px; height:100%;
+    padding:18px 12px; border:3px dashed rgba(255,255,255,.75); border-radius:14px; background:none; color:var(--paper);
+    transition:background-color .25s, border-color .25s}
+  .slot:hover{background:rgba(255,255,255,.12); border-color:var(--paper)}
+  .slot .icon{width:38px; height:38px}
+  .slot span:last-child{font:400 25px/1.1 var(--marker)}
+  .fame .grid{align-items:stretch}
+  .fame .shot{align-self:start}
+  .fame .btn{margin-top:36px; --tilt:-1deg}
+  @media (min-width:1000px){
+    .fame .wrap{display:grid; grid-template-columns:minmax(300px,4fr) 8fr; grid-template-rows:auto auto 1fr; column-gap:clamp(40px,5vw,84px)}
+    .fame .grid{grid-column:2; grid-row:1 / -1; margin-top:0; display:flex; flex-wrap:wrap; gap:30px 26px}
+    .fame .shot{flex:0 0 calc((100% - 52px) / 3)}
+    .fame .slot{flex:1 1 calc((100% - 52px) / 3); width:auto; height:auto; min-height:300px}
+    .fame .btn{justify-self:start; align-self:start}
+  }
 
-  .badge{display:inline-flex; align-items:center; gap:8px; padding:8px 16px;
-    border-radius:999px; border:1px solid; }
-  .badge .dot{width:9px; height:9px; border-radius:50%;
-    animation:blinkDot 1.4s ease-in-out infinite}
-  .badge .label{font-size:12px; font-weight:700; letter-spacing:1.5px}
+  /* ── Follow ── */
+  .follow{padding-top:78px; padding-bottom:calc(120px + env(safe-area-inset-bottom)); display:grid; justify-items:center; text-align:center; gap:24px}
+  .follow .btn{--tilt:1deg}
+  .others{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 22px; font-weight:700}
+  .others a{display:inline-flex; align-items:center; gap:8px; min-height:44px}
+  .others .icon{width:19px; height:19px}
 
-  .loc-chip{display:inline-flex; align-items:center; gap:8px; padding:9px 18px;
-    border-radius:999px; background:var(--bg2); border:1px solid var(--line);
-    color:var(--text); font-size:14px}
-  .loc-chip [data-icon]{width:15px; height:15px; color:var(--amber)}
-  .loc-chip strong{color:var(--amber)}
+  /* ── QR sticker: beside Follow at the top, then floats once that scrolls away ── */
+  .qr-btn{flex:none; width:62px; height:62px; padding:12px; border:5px solid var(--paper); border-radius:50%; background:var(--pink);
+    box-shadow:var(--stuck); --tilt:-8deg; transform:rotate(var(--tilt)); transition:transform .3s var(--slap), opacity .2s, visibility .2s}
+  .qr-btn:hover{transform:rotate(0) scale(1.07)}
+  .qr-float{position:fixed; z-index:20; right:max(14px,env(safe-area-inset-right)); bottom:calc(14px + env(safe-area-inset-bottom))}
+  .qr-float.away{opacity:0; visibility:hidden; transform:scale(.6)}
 
-  h1.headline{font-family:var(--fd); font-weight:400; line-height:.95; margin:8px 0 0;
-    text-transform:uppercase; letter-spacing:.5px; font-size:clamp(40px,10vw,84px)}
-  h1.headline span{display:block}
-  h1.headline .l2{color:var(--pink); text-shadow:0 0 24px rgba(255,46,196,.35)}
-  h1.headline .l3{color:var(--cyan); text-shadow:0 0 24px rgba(0,240,255,.35)}
-
-  .subhead{color:var(--muted); font-size:17px; max-width:460px; margin:0; line-height:1.5}
-
-  .cta-row{display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:6px}
-  .btn{cursor:pointer; font-family:var(--fb); font-weight:700; font-size:15px;
-    padding:16px 26px; border-radius:10px; display:inline-flex; align-items:center;
-    gap:8px; border:1px solid transparent; text-decoration:none; transition:box-shadow .18s, transform .18s, background .18s, border-color .18s}
-  .btn [data-icon]{width:18px; height:18px}
-  .btn-pink{background:var(--pink); color:var(--bg); border-color:var(--pink)}
-  .btn-pink:hover{box-shadow:0 0 28px rgba(255,46,196,.55); transform:translateY(-1px)}
-  .btn-cyan-outline{background:transparent; color:var(--cyan); border-color:var(--cyan)}
-  .btn-cyan-outline:hover{background:rgba(0,240,255,.1); box-shadow:0 0 20px rgba(0,240,255,.3)}
-  .btn-amber-outline{background:transparent; color:var(--amber); border-color:var(--amber)}
-  .btn-amber-outline:hover{background:rgba(255,156,61,.1); box-shadow:0 0 20px rgba(255,156,61,.3)}
-  .btn-pink-outline{background:transparent; color:var(--pink); border-color:var(--pink); font-size:13px; padding:12px 20px}
-  .btn-pink-outline:hover{background:rgba(255,46,196,.1)}
-
-  /* ── Sections ── */
-  section{padding:80px 24px}
-  .wrap-1200{max-width:1200px; margin:0 auto}
-  .wrap-1000{max-width:1000px; margin:0 auto}
-  .wrap-900{max-width:900px; margin:0 auto}
-  .kicker{font-size:12px; font-weight:700; letter-spacing:2px; margin-bottom:6px}
-  h2.section-title{font-family:var(--fd); font-weight:400; text-transform:uppercase;
-    font-size:clamp(28px,5vw,44px); margin:0}
-  .section-head{display:flex; align-items:baseline; justify-content:space-between;
-    flex-wrap:wrap; gap:12px; margin-bottom:32px}
-  .section-head p{color:var(--muted); font-size:14px; margin:0; max-width:280px}
-
-  /* Placeholder / photo tile shared look */
-  .photo{position:relative; background:rgba(127,127,127,.06); border-radius:8px;
-    overflow:hidden; display:flex; align-items:center; justify-content:center;
-    color:var(--muted); text-align:center}
-  .photo.filled{background:#000}
-  .photo img{width:100%; height:100%; object-fit:cover; display:block}
-  .photo .ph{display:flex; flex-direction:column; align-items:center; gap:8px;
-    padding:14px; font-size:12px; line-height:1.35}
-  .photo .ph [data-icon]{width:26px; height:26px; opacity:.45}
-  .photo .ph span{opacity:.8; max-width:90%}
-
-  /* Daily Drop */
-  .drop-row{display:flex; gap:20px; overflow-x:auto; padding:6px 6px 20px;
-    scroll-snap-type:x mandatory}
-  .drop-card{flex:0 0 auto; width:240px; scroll-snap-align:start;
-    background:var(--card); border:1px solid var(--line); border-radius:14px;
-    padding:12px; display:flex; flex-direction:column; gap:10px}
-  .drop-card .photo{width:216px; height:270px}
-  .drop-meta{display:flex; align-items:center; justify-content:space-between}
-  .drop-time{font-size:11px; font-family:ui-monospace, Menlo, Consolas, monospace; color:var(--muted)}
-  .tag{font-size:10px; font-weight:700; letter-spacing:.5px; padding:3px 9px;
-    border-radius:999px; background:rgba(255,156,61,.12); color:var(--amber)}
-  .drop-card p{margin:0; font-size:13px; line-height:1.4}
-
-  /* Spot Me Challenge */
-  .challenge{border:1px solid var(--line); border-radius:20px;
-    background:linear-gradient(160deg, rgba(255,46,196,.06), rgba(0,240,255,.05));
-    padding:44px 32px; display:flex; flex-direction:column; align-items:center;
-    text-align:center; gap:18px; box-shadow:0 0 60px rgba(0,240,255,.06)}
-  .challenge .tile{width:56px; height:56px; border-radius:14px; background:var(--pink);
-    display:flex; align-items:center; justify-content:center; animation:floatY 3s ease-in-out infinite}
-  .challenge .tile [data-icon]{width:28px; height:28px; color:var(--bg)}
-  .challenge p{color:var(--muted); font-size:15px; max-width:520px; margin:0; line-height:1.6}
-  .challenge p strong{color:var(--text)}
-  .steps{display:flex; gap:24px; flex-wrap:wrap; justify-content:center; margin-top:6px}
-  .step{display:flex; flex-direction:column; align-items:center; gap:8px; width:130px}
-  .step [data-icon]{width:22px; height:22px; color:var(--cyan)}
-  .step span{font-size:13px}
-
-  /* Wall of Fame */
-  .masonry{columns:230px; column-gap:16px}
-  .wall-tile{break-inside:avoid; margin-bottom:16px; border-radius:12px; overflow:hidden;
-    border:1px solid var(--line); background:var(--card)}
-  .wall-tile .photo{width:100%; border-radius:0}
-  .wall-cap-wrap{padding:10px 12px; display:flex; flex-direction:column; gap:6px}
-  .wall-meta{display:flex; align-items:center; justify-content:space-between; gap:8px}
-  .wall-cap{display:flex; align-items:center; gap:6px}
-  .wall-cap [data-icon]{width:12px; height:12px; color:var(--muted); flex:0 0 auto}
-  .wall-cap span{font-size:12px; color:var(--muted)}
-
-  /* Social hub */
-  .social-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:16px}
-  .social-card{text-decoration:none; display:flex; flex-direction:column; align-items:center;
-    gap:10px; padding:26px 16px; border-radius:14px; background:var(--card);
-    border:1px solid var(--line); color:var(--text); transition:border-color .18s, box-shadow .18s}
-  .social-card [data-icon]{width:26px; height:26px}
-  .social-card span{font-weight:700; font-size:14px}
-  .social-card.fb:hover{border-color:#1877F2; box-shadow:0 0 24px rgba(24,119,242,.28)}
-  .social-card.ig:hover{border-color:#E1306C; box-shadow:0 0 24px rgba(225,48,108,.28)}
-  .social-card.yt:hover{border-color:#FF3B3B; box-shadow:0 0 24px rgba(255,59,59,.25)}
-  .social-card.tt:hover{border-color:var(--cyan); box-shadow:0 0 24px rgba(0,240,255,.25)}
-  .fb [data-icon]{color:#1877F2}
-  .ig [data-icon]{color:#E1306C}
-  .yt [data-icon]{color:#FF3B3B}
-  .tt [data-icon]{color:var(--cyan)}
-  .qr-inline{color:var(--muted); font-size:13px; margin-top:24px}
-  .qr-inline a{color:var(--cyan); cursor:pointer; text-decoration:none}
-  .qr-inline a:hover{text-decoration:underline}
-
-  /* Floating QR button */
-  .fab{cursor:pointer; position:fixed; bottom:24px; right:24px; z-index:50;
-    width:56px; height:56px; border-radius:50%; border:none; background:var(--cyan);
-    box-shadow:0 0 24px rgba(0,240,255,.5); display:flex; align-items:center;
-    justify-content:center; transition:box-shadow .18s}
-  .fab:hover{box-shadow:0 0 36px rgba(0,240,255,.7)}
-  .fab [data-icon]{width:24px; height:24px; color:var(--bg)}
-
-  footer{padding:28px 24px; text-align:center; border-top:1px solid var(--line);
-    color:var(--muted); font-size:12px}
-
-  /* Modals */
-  .scrim{position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.8);
-    backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
-    display:flex; align-items:center; justify-content:center; padding:24px}
-  .scrim[hidden]{display:none}
-  .modal-close{position:absolute; top:14px; right:14px; border:none; background:none;
-    cursor:pointer; color:var(--muted); width:20px; height:20px}
-  .modal-close:hover{color:var(--text)}
-
-  .qr-card{background:#fff; border-radius:20px; padding:28px; display:flex;
-    flex-direction:column; align-items:center; gap:16px; max-width:340px; width:100%; position:relative}
-  .qr-card .modal-close{color:#0a0a0c}
-  .qr-card h3{font-family:var(--fd); font-size:20px; color:#0a0a0c; text-transform:uppercase; margin:0}
-  .qr-card .qr-box{width:240px; height:240px; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#fff}
-  .qr-card .qr-box svg{width:100%; height:100%}
-  .qr-card p{color:#555; font-size:13px; text-align:center; margin:0}
-
-  .upload-card{background:var(--bg2); border:1px solid var(--line); border-radius:20px;
-    padding:28px; display:flex; flex-direction:column; gap:16px; max-width:400px; width:100%; position:relative}
-  .upload-card h3{font-family:var(--fd); font-size:20px; text-transform:uppercase; margin:0}
-  .upload-card .note{color:var(--muted); font-size:13px; margin:0}
-  .drop-zone{width:100%; height:180px; border-radius:10px; border:1.5px dashed var(--line);
-    background:rgba(127,127,127,.06); display:flex; flex-direction:column; align-items:center;
-    justify-content:center; gap:8px; color:var(--muted); cursor:pointer; text-align:center; padding:12px}
-  .drop-zone.has-file{border-style:solid; border-color:var(--pink); color:var(--text)}
-  .drop-zone [data-icon]{width:26px; height:26px; opacity:.6}
-  .drop-zone img{width:100%; height:100%; object-fit:cover; border-radius:8px}
-  .field{background:var(--card); border:1px solid var(--line); border-radius:10px;
-    padding:12px 14px; color:var(--text); font-family:var(--fb); font-size:14px}
-  .field:focus{outline:none; border-color:var(--pink)}
-  .upload-success{display:flex; flex-direction:column; align-items:center; gap:12px; padding:20px 0; text-align:center}
-  .upload-success [data-icon]{width:40px; height:40px; color:var(--pink)}
-  .upload-success h3{margin:0}
-
-  .visually-hidden{position:absolute; width:1px; height:1px; padding:0; margin:-1px;
-    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+  /* ── Dialogs ── */
+  dialog{width:min(400px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow-y:auto; border:0; border-radius:22px; padding:24px;
+    background:var(--paper); color:var(--ink); box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  dialog::backdrop{background:rgba(3,30,18,.72)}
+  dialog h2{font-size:27px; padding-right:44px}
+  .x{position:absolute; top:12px; right:12px; width:44px; height:44px; padding:11px; border:0; background:none; border-radius:50%}
+  .x:hover{background:#e4f3eb}
+  #qr-dialog{text-align:center}
+  #qr-dialog h2{padding:0 44px}
+  .qr-box{width:min(100%,300px); margin:14px auto 10px; aspect-ratio:1}
+  .form{display:grid; gap:16px; margin-top:8px}
+  .form label.f{display:grid; gap:6px; font-weight:700; font-size:15px}
+  .form input[type=text]{width:100%; min-height:50px; padding:10px 14px; font:500 17px var(--body); color:var(--ink); background:#fff;
+    border:2px solid #5d7b6c; border-radius:12px; caret-color:var(--blue)}
+  .form input[type=text]::placeholder{color:#5a7165; opacity:1}
+  .form input[type=text]:focus{outline:3px solid var(--blue); outline-offset:1px; border-color:var(--blue)}
+  .pick{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; height:150px; border:3px dashed #5d7b6c;
+    border-radius:14px; background:#effaf4; font-weight:700; cursor:pointer; text-align:center; overflow:hidden}
+  .pick:hover{border-color:var(--ink)}
+  .pick:focus-within{outline:3px solid var(--blue); outline-offset:2px}
+  .pick input{position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%}
+  .pick img{width:100%; height:100%; object-fit:contain}
+  .pick .icon{width:32px; height:32px}
+  .form .btn, .done .btn{width:100%}
+  .up-msg:empty{display:none}
+  .up-msg{font-size:15px; font-weight:700}
+  .up-msg.err{color:#b3140f}
+  .done{display:grid; gap:16px; justify-items:center; text-align:center; margin-top:4px}
+  .done h2{padding:0 40px; outline:none}
 </style>
 </head>
 <body>
 
-<!-- ══ Nav ══ -->
-<nav>
-  <div class="wordmark"><span>@</span>dug3fresh</div>
-  <div class="nav-socials">
-    <a data-social="facebook"  target="_blank" rel="noopener" aria-label="Facebook"  data-icon="facebook"></a>
-    <a data-social="instagram" target="_blank" rel="noopener" aria-label="Instagram" data-icon="instagram"></a>
-    <a data-social="youtube"   target="_blank" rel="noopener" aria-label="YouTube"   data-icon="youtube"></a>
-    <a data-social="tiktok"    target="_blank" rel="noopener" aria-label="TikTok"    data-icon="tiktok"></a>
-  </div>
-</nav>
+<header class="top">
+  <h1 aria-label="Dougie was here"><span data-t="DOUGIE" aria-hidden="true">DOUGIE</span><span data-t="WAS HERE" aria-hidden="true">WAS HERE</span></h1>
 
-<!-- ══ Hero ══ -->
-<section class="hero">
-  <div class="radar-dot"></div>
-  <div class="radar-ring"></div>
-  <div class="radar-ring" style="animation-delay:1s"></div>
-  <div class="radar-ring" style="animation-delay:2s"></div>
-
-  <div class="hero-inner">
-    <div class="badge" id="live-badge">
-      <span class="dot"></span>
-      <span class="label">LIVE IN ASIA</span>
-    </div>
-
-    <div class="loc-chip">
-      <span data-icon="map-pin"></span>
-      Currently in: <strong id="loc-text">Bangkok, Thailand</strong>
-    </div>
-
-    <h1 class="headline">
-      <span>Catch Me If You Can</span>
-      <span class="l2">Take a Selfie</span>
-      <span class="l3">With Dougie</span>
-    </h1>
-
-    <p class="subhead">60 days, one backpack, no fixed plan. Night markets, street food alleys, temples and everything between — Southeast Asia, live.</p>
-
-    <div class="cta-row">
-      <button class="btn btn-pink" data-open="upload">
-        <span data-icon="camera"></span> Got a Photo With Me? Upload It
-      </button>
-      <a href="#drop" class="btn btn-cyan-outline">
-        <span data-icon="radar"></span> Track My Next Drop
-      </a>
+  <div class="pile" id="pile">
+    <!-- hand-picked photos from content.js go here -->
+    <div class="tag sticker" id="tag" style="--i:1" hidden>
+      <div class="tag-in">
+        <p class="tag-line"><span class="tag-dot" id="tag-dot"></span><span id="tag-line"></span></p>
+        <p class="tag-city" id="tag-city"></p>
+        <p class="tag-note" id="tag-note" hidden></p>
+      </div>
     </div>
   </div>
-</section>
 
-<!-- ══ Daily Drop ══ -->
-<section id="drop" class="wrap-1200">
-  <div class="section-head">
-    <div>
-      <div class="kicker" style="color:var(--cyan)">THE FEED</div>
-      <h2 class="section-title">Daily Drop</h2>
+  <div class="say">
+    <p>I take selfies with the people I meet. Strangers, baristas, whoever says yes. This is where they end up.</p>
+    <div class="act">
+      <a class="btn" data-social="instagram" href="https://www.instagram.com/dug3fresh/" target="_blank" rel="noopener"><span class="icon" data-icon="instagram"></span>Follow @dug3fresh</a>
+      <button class="qr-btn" type="button" id="qr-top" data-open="qr" aria-label="Show my QR code"><span data-icon="qr"></span></button>
     </div>
-    <p>Fresh selfies from wherever I landed today. Swipe through.</p>
+    <button class="textlink" type="button" data-open="upload">Got one with me? Add it</button>
   </div>
-  <div class="drop-row" id="drop-row"><!-- rendered from content.js --></div>
-</section>
+</header>
 
-<!-- ══ Spot Me Challenge ══ -->
-<section class="wrap-900">
-  <div class="challenge">
-    <div class="tile"><span data-icon="camera"></span></div>
-    <div class="kicker" style="color:var(--pink)">THE CHALLENGE</div>
-    <h2 class="section-title" style="font-size:clamp(26px,5vw,40px)">Spot Me Challenge</h2>
-    <p>See me out on the street? Grab a selfie, tag <strong>@dug3fresh</strong>, or scan my QR code on the spot — you'll get featured on the Wall of Fame.</p>
-    <div class="steps">
-      <div class="step"><span data-icon="eye"></span><span>1. Spot me</span></div>
-      <div class="step"><span data-icon="camera"></span><span>2. Selfie + tag</span></div>
-      <div class="step"><span data-icon="trophy"></span><span>3. Get featured</span></div>
+<main>
+  <section class="selfies wrap" id="selfies" aria-labelledby="selfies-h">
+    <h2 id="selfies-h">Everybody so far</h2>
+    <div class="grid" id="feed">
+      <button class="more sticker" type="button" id="more" hidden><b id="more-n"></b><span>more</span></button>
     </div>
-    <button class="btn btn-amber-outline" style="margin-top:8px; font-size:14px" data-open="qr">
-      <span data-icon="qr-code"></span> Flash My QR Code
-    </button>
-  </div>
-</section>
+    <p class="status" id="feed-status">Loading the photos…</p>
+  </section>
 
-<!-- ══ Wall of Fame ══ -->
-<section id="wall" class="wrap-1200">
-  <div class="section-head">
-    <div>
-      <div class="kicker" style="color:var(--amber)">COMMUNITY</div>
-      <h2 class="section-title">Wall of Fame</h2>
+  <section class="fame" id="wall" aria-labelledby="wall-h">
+    <div class="wrap">
+      <h2 id="wall-h">Wall of Fame</h2>
+      <p class="intro">This part is yours. If you see me out, come get a selfie, then add it here or tag @dug3fresh. I look at every photo before it goes up.</p>
+      <div class="grid" id="fame">
+        <button class="slot" type="button" data-open="upload"><span class="icon" data-icon="camera"></span><span>Yours goes here</span></button>
+      </div>
+      <button class="btn btn-pink" type="button" data-open="upload"><span class="icon" data-icon="camera"></span>Add your photo</button>
     </div>
-    <button class="btn btn-pink-outline" data-open="upload">
-      <span data-icon="upload-cloud"></span> Upload Yours
-    </button>
-  </div>
-  <div class="masonry" id="wall-grid"><!-- rendered from content.js --></div>
-</section>
+  </section>
+</main>
 
-<!-- ══ Follow the Journey ══ -->
-<section class="wrap-1000" style="text-align:center">
-  <div class="kicker" style="color:var(--cyan)">STAY IN THE LOOP</div>
-  <h2 class="section-title" style="margin-bottom:32px">Follow the Journey</h2>
-  <div class="social-grid">
-    <a class="social-card fb" data-social="facebook"  target="_blank" rel="noopener">
-      <span data-icon="facebook"></span><span>Facebook</span></a>
-    <a class="social-card ig" data-social="instagram" target="_blank" rel="noopener">
-      <span data-icon="instagram"></span><span>Instagram</span></a>
-    <a class="social-card yt" data-social="youtube"   target="_blank" rel="noopener">
-      <span data-icon="youtube"></span><span>YouTube</span></a>
-    <a class="social-card tt" data-social="tiktok"    target="_blank" rel="noopener">
-      <span data-icon="tiktok"></span><span>TikTok</span></a>
-  </div>
-  <p class="qr-inline">Met me on the street? <a data-open="qr">Tap here to flash my QR</a> instead.</p>
-</section>
+<footer class="follow wrap">
+  <h2>The rest is on Instagram</h2>
+  <a class="btn" data-social="instagram" href="https://www.instagram.com/dug3fresh/" target="_blank" rel="noopener"><span class="icon" data-icon="instagram"></span>Follow @dug3fresh</a>
+  <ul class="others">
+    <li><a data-social="tiktok" target="_blank" rel="noopener"><span class="icon" data-icon="tiktok"></span>TikTok</a></li>
+    <li><a data-social="youtube" target="_blank" rel="noopener"><span class="icon" data-icon="youtube"></span>YouTube</a></li>
+    <li><a data-social="facebook" target="_blank" rel="noopener"><span class="icon" data-icon="facebook"></span>Facebook</a></li>
+  </ul>
+</footer>
 
-<!-- ══ Floating QR ══ -->
-<button class="fab" data-open="qr" aria-label="Show QR code">
-  <span data-icon="qr-code"></span>
-</button>
+<button class="qr-btn qr-float" id="qr-float" type="button" data-open="qr" aria-label="Show my QR code"><span data-icon="qr"></span></button>
 
-<footer>&copy; 2026 @dug3fresh &middot; 60 days across Southeast Asia</footer>
+<dialog id="qr-dialog" aria-labelledby="qr-h">
+  <button class="x" type="button" data-close aria-label="Close"><span data-icon="x"></span></button>
+  <h2 id="qr-h">Scan me</h2>
+  <div class="qr-box" id="qr-box"></div>
+  <p>Opens @dug3fresh on Instagram</p>
+</dialog>
 
-<!-- ══ QR modal ══ -->
-<div class="scrim" id="qr-modal" hidden data-close>
-  <div class="qr-card" role="dialog" aria-modal="true" aria-label="QR code">
-    <button class="modal-close" data-close aria-label="Close"><span data-icon="x"></span></button>
-    <h3>Scan Me</h3>
-    <div class="qr-box" id="qr-box"></div>
-    <p>Scan to follow @dug3fresh on Instagram</p>
-  </div>
-</div>
-
-<!-- ══ Upload modal ══ -->
-<div class="scrim" id="upload-modal" hidden data-close>
-  <div class="upload-card" role="dialog" aria-modal="true" aria-label="Upload your selfie">
-    <button class="modal-close" data-close aria-label="Close"><span data-icon="x"></span></button>
-
-    <!-- Form state -->
-    <div id="upload-form">
-      <h3>Upload Your Selfie</h3>
-      <p class="note">Snapped one with me? Add it here — it hits the Wall of Fame once I approve it.</p>
-      <label class="drop-zone" id="drop-zone">
-        <span data-icon="upload-cloud"></span>
-        <span id="drop-zone-label">Tap to add your selfie</span>
-        <input type="file" accept="image/*" class="visually-hidden" id="file-input">
+<dialog id="upload-dialog" aria-labelledby="up-h">
+  <button class="x" type="button" data-close aria-label="Close"><span data-icon="x"></span></button>
+  <div id="up-form">
+    <h2 id="up-h">Add your photo</h2>
+    <form class="form" id="up" novalidate>
+      <p>It goes on the Wall of Fame once I've looked at it.</p>
+      <label class="pick" id="pick">
+        <span class="icon" data-icon="camera"></span><span id="pick-label">Choose our selfie</span>
+        <input type="file" accept="image/*" id="file">
       </label>
-      <input class="field" type="text" placeholder="Your name" id="up-name" style="margin-top:16px; width:100%">
-      <input class="field" type="text" placeholder="Where'd you meet me?" id="up-where" style="margin-top:16px; width:100%">
-      <p class="note" id="up-msg" style="text-align:center; margin:4px 0 0; min-height:16px"></p>
-      <button class="btn btn-pink" id="submit-upload" style="margin-top:12px; width:100%; justify-content:center">
-        <span data-icon="send"></span> Submit
-      </button>
-    </div>
-
-    <!-- Success state -->
-    <div id="upload-success" class="upload-success" hidden>
-      <span data-icon="check-circle"></span>
-      <h3>Nice One!</h3>
-      <p class="note" style="text-align:center">Thanks! Your photo's in the queue — it'll show up on the Wall of Fame once I approve it.</p>
-      <button class="btn btn-pink" data-close style="justify-content:center">Close</button>
-    </div>
+      <label class="f">Your name<input type="text" id="up-name" maxlength="40" autocomplete="given-name"></label>
+      <label class="f">Where did we meet?<input type="text" id="up-where" maxlength="60" autocomplete="off"></label>
+      <p class="up-msg" id="up-msg" role="status"></p>
+      <button class="btn btn-pink" type="submit" id="up-send">Send it to me</button>
+    </form>
   </div>
-</div>
+  <div class="done" id="up-done" hidden>
+    <h2 tabindex="-1" id="done-h">Got it, thank you</h2>
+    <p>I'll take a look, and then it goes up on the wall.</p>
+    <a class="btn" data-social="instagram" href="https://www.instagram.com/dug3fresh/" target="_blank" rel="noopener"><span class="icon" data-icon="instagram"></span>Follow @dug3fresh</a>
+    <button class="textlink" type="button" data-close>Back to the wall</button>
+  </div>
+</dialog>
 
 <script src="vendor/qrcode.js"></script>
 <script src="content.js"></script>
@@ -407,296 +334,271 @@
 
   var C = window.CONTENT || {};
   var cfg = C.config || {};
-  var socials = C.socials || {};
+  var $ = function (id) { return document.getElementById(id); };
 
-  // ── Icon set ──────────────────────────────────────────────────────
-  // Brand glyphs (fill, simple-icons) + generic UI icons (stroke, Lucide-style).
+  // ── Icons ─────────────────────────────────────────────────────────
+  // Brand glyphs from Simple Icons, the rest Lucide-style strokes.
+  function stroke(inner) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>'; }
   var ICONS = {
-    // Brand — fill, 24x24
     facebook:  '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.446 18.627 0 12 0S0 5.446 0 12.073c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>',
     instagram: '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>',
     youtube:   '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>',
     tiktok:    '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>',
-    // Generic UI — stroke, Lucide-style, 24x24
-    _s: function (inner) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>'; },
+    camera: stroke('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/>'),
+    qr: stroke('<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>'),
+    x: stroke('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>')
   };
-  ICONS['map-pin']   = ICONS._s('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>');
-  ICONS.camera       = ICONS._s('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/>');
-  ICONS.radar        = ICONS._s('<path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/>');
-  ICONS.eye          = ICONS._s('<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>');
-  ICONS.trophy       = ICONS._s('<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>');
-  ICONS['qr-code']   = ICONS._s('<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>');
-  ICONS['upload-cloud'] = ICONS._s('<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/>');
-  ICONS.send         = ICONS._s('<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>');
-  ICONS['check-circle'] = ICONS._s('<path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/>');
-  ICONS.x            = ICONS._s('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>');
-
-  function mountIcons(root) {
-    (root || document).querySelectorAll('[data-icon]').forEach(function (el) {
-      if (el.dataset.mounted) return;
-      var svg = ICONS[el.getAttribute('data-icon')];
-      if (svg) { el.innerHTML = svg; el.dataset.mounted = '1'; }
-    });
-  }
-
-  // ── Small helpers ────────────────────────────────────────────────
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-  function photoHTML(item, extraStyle) {
-    if (item.image) {
-      return '<div class="photo filled" style="' + (extraStyle || '') + '">' +
-        '<img src="' + esc(item.image) + '" alt="' + esc(item.placeholder || item.caption || '') + '" loading="lazy"></div>';
-    }
-    return '<div class="photo" style="' + (extraStyle || '') + '">' +
-      '<div class="ph"><span data-icon="camera"></span><span>' + esc(item.placeholder || 'Photo') + '</span></div></div>';
-  }
-
-  // ── Wire social links ────────────────────────────────────────────
-  document.querySelectorAll('[data-social]').forEach(function (a) {
-    var url = socials[a.getAttribute('data-social')];
-    if (url) a.setAttribute('href', url);
+  document.querySelectorAll('[data-icon]').forEach(function (el) {
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = ICONS[el.getAttribute('data-icon')] || '';
   });
 
-  // ── Live status (location + live badge) ──────────────────────────
-  // Applied first from content.js defaults, then overridden by
-  // location.json if present. location.json is the file your phone
-  // shortcut rewrites daily — see README ("Updating your location").
-  var badge = document.getElementById('live-badge');
-  var locText = document.getElementById('loc-text');
-  var DEF_LIVE = cfg.liveLabel || 'LIVE IN ASIA';
-  var DEF_OFF = cfg.offLabel || 'ON THE MOVE';
-  function applyStatus(live, city, liveLabel, offLabel) {
-    var color = live ? '#ff2ec4' : '#ff9c3d';
-    badge.style.borderColor = live ? 'rgba(255,46,196,.4)' : 'rgba(255,156,61,.4)';
-    badge.style.background  = live ? 'rgba(255,46,196,.08)' : 'rgba(255,156,61,.08)';
-    badge.querySelector('.dot').style.background = color;
-    var lbl = badge.querySelector('.label');
-    lbl.style.color = color;
-    lbl.textContent = live ? (liveLabel || DEF_LIVE) : (offLabel || DEF_OFF);
-    if (city) locText.textContent = city;
-  }
-  // Defaults baked into content.js (also the offline / file:// fallback).
-  applyStatus(cfg.isLive !== false, cfg.currentLocation, cfg.liveLabel, cfg.offLabel);
-  // Live override. cache:'no-store' so a fresh deploy's value is never masked
-  // by a stale copy; failure (offline, file://) silently keeps the defaults.
-  fetch('location.json', { cache: 'no-store' })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (j) { if (j && typeof j === 'object') applyStatus(j.live !== false, j.city || cfg.currentLocation, j.liveLabel, j.offLabel); })
-    .catch(function () { /* keep content.js defaults */ });
+  document.querySelectorAll('[data-social]').forEach(function (a) {
+    var url = (C.socials || {})[a.getAttribute('data-social')];
+    if (url) a.href = url;
+  });
 
-  // ── Daily Drop ───────────────────────────────────────────────────
-  // Shows real posts from feed.json (added by the Post-a-Selfie app); falls
-  // back to the content.js samples until you've posted something.
-  var dropRow = document.getElementById('drop-row');
-  function renderDrops(list) {
-    dropRow.innerHTML = '';
-    (list || []).forEach(function (d) {
-      var card = document.createElement('div');
-      card.className = 'drop-card';
-      card.innerHTML =
-        photoHTML(d) +
-        '<div class="drop-meta"><span class="drop-time">' + esc(d.time) + '</span>' +
-        '<span class="tag">' + esc(d.location) + '</span></div>' +
-        '<p>' + esc(d.caption) + '</p>';
-      dropRow.appendChild(card);
+  // ── Helpers ───────────────────────────────────────────────────────
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function getJSON(file) {
+    return fetch(file, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error(file + ' ' + r.status);
+      return r.json();
     });
-    mountIcons(dropRow);
   }
-  renderDrops(C.drops || []);
-  fetch('feed.json', { cache: 'no-store' })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (list) { if (Array.isArray(list) && list.length) renderDrops(list); })
-    .catch(function () {});
+  function day(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
 
-  // ── Wall of Fame ─────────────────────────────────────────────────
-  // Shows APPROVED community photos from wall.json; falls back to samples.
-  var wallGrid = document.getElementById('wall-grid');
-  var WALL_H = [260, 320, 220, 300, 240, 280, 230, 310, 250];
-  function renderWall(list) {
-    wallGrid.innerHTML = '';
-    (list || []).forEach(function (w, i) {
-      var tile = document.createElement('div');
-      tile.className = 'wall-tile';
-      var h = (typeof w.h === 'number' ? w.h : WALL_H[i % WALL_H.length]) + 'px';
-      var meta = '';
-      if (w.time || w.location) {
-        meta = '<div class="wall-meta">' +
-          (w.time ? '<span class="drop-time">' + esc(w.time) + '</span>' : '<span></span>') +
-          (w.location ? '<span class="tag">' + esc(w.location) + '</span>' : '') +
-          '</div>';
-      }
-      tile.innerHTML =
-        photoHTML(w, 'height:' + h) +
-        '<div class="wall-cap-wrap">' + meta +
-          '<div class="wall-cap"><span data-icon="map-pin"></span><span>' + esc(w.caption) + '</span></div>' +
-        '</div>';
-      wallGrid.appendChild(tile);
+  // The post app stamps new photos "TODAY", which stops being true tomorrow.
+  // Relative stamps become the real date the photo was posted. Anything typed
+  // by hand ("JUNE 2026") is left alone.
+  var RELATIVE = /^(today|tonight|yesterday|now|just now|this (morning|afternoon|evening|week)|last (night|week)|\d+ (hours?|days?|weeks?) ago)\b/i;
+  function when(item) {
+    var t = String(item.time || '').trim();
+    if (!RELATIVE.test(t)) return t;
+    if (!item.ts) return '';
+    var d = new Date(item.ts);
+    return d.toDateString() === new Date().toDateString() ? t : day(d);
+  }
+
+  // ── Where I am ────────────────────────────────────────────────────
+  // location.json is rewritten by the iOS shortcut and the /checkin app:
+  // { city, live, updated, liveLabel?, offLabel? }
+  function showPlace(j) {
+    var city = String(j.city || '').trim();
+    $('tag').hidden = !city;
+    if (!city) return;
+
+    var seen = /^\d{4}-\d{2}-\d{2}/.test(j.updated || '') ? new Date(j.updated.slice(0, 10) + 'T12:00:00') : null;
+    if (seen && isNaN(seen)) seen = null;
+    var stale = !!seen && (Date.now() - seen) / 864e5 > (cfg.staleAfterDays || 14);
+    var live = j.live !== false && !stale;
+
+    $('tag-dot').hidden = !live;
+    $('tag-line').textContent = stale ? (cfg.staleLine || 'Last seen in')
+      : live ? (cfg.liveLine || "Right now I'm in") : (cfg.moveLine || 'On the move from');
+    $('tag-city').textContent = city;
+    $('tag-city').classList.toggle('long', city.length > 18);
+
+    // The badge text from the check-in app shows as an extra line. "Live in
+    // ..." and the old defaults are skipped: the city already says it, and
+    // the app remembers old text after you've moved to a new place.
+    var note = stale ? day(seen) : String((live ? j.liveLabel : j.offLabel) || '').trim();
+    if (!stale && /^(live\b|on the move$)/i.test(note)) note = '';
+    $('tag-note').textContent = note;
+    $('tag-note').hidden = !note;
+  }
+  getJSON('location.json').then(function (j) { showPlace(j || {}); })
+    .catch(function () { showPlace({ city: cfg.currentLocation, live: cfg.isLive }); });
+
+  // ── Photos around the headline ────────────────────────────────────
+  (C.hero || []).slice(0, 5).forEach(function (h, i) {
+    var f = el('figure', 'sticker');
+    f.style.setProperty('--i', i);
+    f.dataset.id = h.id || '';
+    var img = el('img');
+    img.alt = h.alt || '';
+    img.onerror = function () { f.hidden = true; };
+    img.src = h.image;
+    f.appendChild(img);
+    $('pile').insertBefore(f, $('tag'));
+  });
+
+  // ── Photo stickers ────────────────────────────────────────────────
+  function shot(item) {
+    var f = el('figure', 'shot sticker');
+    var img = el('img');
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.width = 1200; img.height = 1600;
+    img.style.height = 'auto';
+    img.alt = item.caption ? 'Selfie: ' + item.caption : 'Selfie with Dougie';
+    img.onerror = function () { f.hidden = true; };
+    img.src = item.image;
+    f.appendChild(img);
+    var cap = el('figcaption');
+    if (item.caption) cap.appendChild(el('span', 'cap', item.caption));
+    var place = item.location, date = when(item);
+    if (place || date) {
+      var meta = el('span', 'meta', place || '');
+      if (date) meta.appendChild(el('span', 'date', date));
+      cap.appendChild(meta);
+    }
+    f.appendChild(cap);
+    return f;
+  }
+
+  // Your own posts, newest first. The photos already around the headline
+  // wait until "more" is opened, so nobody sees the same five twice in a row.
+  var FIRST = 7;
+  getJSON('feed.json').then(function (list) {
+    list = (Array.isArray(list) ? list : []).filter(function (x) { return x && x.image; });
+    var up = {};
+    document.querySelectorAll('.pile figure').forEach(function (f) {
+      if (!f.dataset.id) return;
+      if (list.some(function (x) { return x.id === f.dataset.id; })) up[f.dataset.id] = true;
+      else f.hidden = true;
     });
-    mountIcons(wallGrid);
-  }
-  renderWall(C.wall || []);
-  fetch('wall.json', { cache: 'no-store' })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (list) {
-      if (Array.isArray(list)) {
-        var approved = list.filter(function (x) { return x && x.approved; });
-        if (approved.length) renderWall(approved);
-      }
-    })
-    .catch(function () {});
+    var first = list.filter(function (x) { return !up[x.id]; }).slice(0, FIRST);
+    if (list.length <= FIRST) first = list;
+    var rest = list.filter(function (x) { return first.indexOf(x) < 0; });
+    first.forEach(function (x) { $('feed').insertBefore(shot(x), $('more')); });
+    $('feed-status').textContent = 'No photos up yet.';
+    $('feed-status').hidden = list.length > 0;
+    if (!rest.length) return;
+    $('more-n').textContent = rest.length;
+    $('more').setAttribute('aria-label', 'Show ' + rest.length + ' more photos');
+    $('more').hidden = false;
+    $('more').addEventListener('click', function () {
+      // Now that everything shows, put it all back in order, newest first.
+      var tiles = $('feed').querySelectorAll('.shot'), firstNew = null;
+      $('more').hidden = true;
+      list.forEach(function (x) {
+        var i = first.indexOf(x), n = i < 0 ? shot(x) : tiles[i];
+        $('feed').appendChild(n);
+        if (i < 0 && !firstNew) firstNew = n;
+      });
+      firstNew.tabIndex = -1;
+      firstNew.focus({ preventScroll: true });
+    });
+  }).catch(function () {
+    $('feed-status').textContent = "The photos didn't load. Refresh the page to try again.";
+  });
 
-  // ── QR code (client-side, from config) ───────────────────────────
-  var qrRendered = false;
-  function renderQR() {
-    if (qrRendered) return;
-    var box = document.getElementById('qr-box');
-    var target = cfg.qrTarget || 'https://www.instagram.com/dug3fresh/';
+  // Photos other people sent in, once approved in /moderate.
+  getJSON('wall.json').then(function (list) {
+    var slot = $('fame').firstElementChild;
+    (Array.isArray(list) ? list : []).filter(function (x) { return x && x.approved && x.image; })
+      .forEach(function (x) { $('fame').insertBefore(shot(x), slot); });
+  }).catch(function () { /* the empty slot still invites an upload */ });
+
+  // ── Dialogs ───────────────────────────────────────────────────────
+  function drawQR() {
+    var box = $('qr-box'), target = cfg.qrTarget || 'https://www.instagram.com/dug3fresh/';
+    if (box.firstChild) return;
     try {
-      var qr = qrcode(0, 'M');          // type 0 = auto-size, error correction M
+      var qr = qrcode(0, 'M');   // 0 = pick the size, M = medium error correction
       qr.addData(target);
       qr.make();
-      box.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 4, scalable: true });
-    } catch (e) {
-      box.innerHTML = '<p style="color:#555;font-size:12px;padding:12px;text-align:center">Could not render QR. Target:<br>' + esc(target) + '</p>';
-    }
-    qrRendered = true;
+      box.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 12, scalable: true });
+    } catch (e) { box.textContent = target; }
   }
-
-  // ── Modals ───────────────────────────────────────────────────────
-  var lastFocus = null;
-  function openModal(name) {
-    var m = document.getElementById(name + '-modal');
-    if (!m) return;
-    if (name === 'qr') renderQR();
-    if (name === 'upload') resetUpload();
-    lastFocus = document.activeElement;
-    m.hidden = false;
-    document.body.style.overflow = 'hidden';
-    var closeBtn = m.querySelector('.modal-close') || m.querySelector('[data-close]');
-    if (closeBtn) closeBtn.focus();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (seen) {
+      $('qr-float').classList.toggle('away', seen[seen.length - 1].isIntersecting);
+    }).observe($('qr-top'));
   }
-  function closeModal(m) {
-    m.hidden = true;
-    document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  function closeAll() {
-    document.querySelectorAll('.scrim').forEach(function (m) { if (!m.hidden) closeModal(m); });
-  }
-
   document.addEventListener('click', function (e) {
-    var opener = e.target.closest('[data-open]');
-    if (opener) { e.preventDefault(); openModal(opener.getAttribute('data-open')); return; }
-    var closer = e.target.closest('[data-close]');
-    if (closer) {
-      // A [data-close] on the scrim itself closes; on the card it also closes.
-      // Clicks that bubble up from inside the card (without hitting a closer) do not.
-      var scrim = closer.classList.contains('scrim') ? closer : closer.closest('.scrim');
-      if (closer.classList.contains('scrim') && e.target !== closer) return; // ignore clicks inside the card
-      if (scrim) { e.preventDefault(); closeModal(scrim); }
+    var open = e.target.closest('[data-open]');
+    if (open) {
+      var name = open.getAttribute('data-open');
+      if (name === 'qr') drawQR(); else resetUpload();
+      $(name + '-dialog').showModal();
+      return;
+    }
+    if (e.target.closest('[data-close]')) { e.target.closest('dialog').close(); return; }
+    if (e.target.nodeName === 'DIALOG') {          // a click on the backdrop
+      var r = e.target.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.target.close();
     }
   });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeAll();
-  });
 
-  // ── Upload flow (UI-only) ────────────────────────────────────────
-  var fileInput = document.getElementById('file-input');
-  var dropZone = document.getElementById('drop-zone');
-  var dzLabel = document.getElementById('drop-zone-label');
-  var selectedFile = null;
-  function upMsg(t, err) {
-    var el = document.getElementById('up-msg');
-    el.textContent = t || '';
-    el.style.color = err ? '#ff6b6b' : 'var(--muted)';
+  // ── Upload ────────────────────────────────────────────────────────
+  var picked = null, preview = null;
+  function say(text, bad) { $('up-msg').textContent = text || ''; $('up-msg').classList.toggle('err', !!bad); }
+  function showPreview(file) {
+    if (preview) { URL.revokeObjectURL(preview.src); preview.remove(); preview = null; }
+    var has = !!file;
+    $('pick').querySelector('.icon').hidden = has;
+    $('pick-label').hidden = has;
+    if (!has) return;
+    preview = el('img');
+    preview.alt = 'The photo you chose';
+    preview.src = URL.createObjectURL(file);
+    $('pick').insertBefore(preview, $('file'));
   }
   function resetUpload() {
-    document.getElementById('upload-form').hidden = false;
-    document.getElementById('upload-success').hidden = true;
-    document.getElementById('up-name').value = '';
-    document.getElementById('up-where').value = '';
-    if (fileInput) fileInput.value = '';
-    selectedFile = null;
-    upMsg('');
-    dropZone.classList.remove('has-file');
-    dropZone.querySelectorAll('img').forEach(function (i) { i.remove(); });
-    dzLabel.textContent = 'Tap to add your selfie';
-    dzLabel.style.display = '';
-    dropZone.querySelector('[data-icon]').style.display = '';
+    if ($('up-send').disabled) return;             // still sending: leave it be
+    $('up').reset();
+    picked = null;
+    showPreview(null);
+    say('');
+    $('up-form').hidden = false;
+    $('up-done').hidden = true;
   }
-  // Shrink big phone photos before upload so the request stays small and
-  // storage stays cheap (longest side <= 1600px, JPEG q0.85).
-  function downscale(file, maxDim, quality) {
+  $('file').addEventListener('change', function () {
+    if (!this.files || !this.files[0]) return;
+    picked = this.files[0];
+    showPreview(picked);
+    say('');
+  });
+  // Shrink big phone photos first: longest side 1600px, JPEG.
+  function shrink(file) {
     return new Promise(function (resolve, reject) {
-      var img = new Image();
-      var url = URL.createObjectURL(file);
+      var img = new Image(), url = URL.createObjectURL(file);
       img.onload = function () {
         URL.revokeObjectURL(url);
-        var scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
-        var cw = Math.max(1, Math.round(img.naturalWidth * scale));
-        var ch = Math.max(1, Math.round(img.naturalHeight * scale));
-        var canvas = document.createElement('canvas');
-        canvas.width = cw; canvas.height = ch;
-        canvas.getContext('2d').drawImage(img, 0, 0, cw, ch);
-        resolve(canvas.toDataURL('image/jpeg', quality));
+        var k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.naturalWidth * k));
+        c.height = Math.max(1, Math.round(img.naturalHeight * k));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL('image/jpeg', 0.85));
       };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('bad image')); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('unreadable')); };
       img.src = url;
     });
   }
-  if (fileInput) {
-    fileInput.addEventListener('change', function () {
-      var f = fileInput.files && fileInput.files[0];
-      if (!f) return;
-      selectedFile = f;
-      upMsg('');
-      dropZone.classList.add('has-file');
-      var reader = new FileReader();
-      reader.onload = function (ev) {
-        dropZone.querySelectorAll('img').forEach(function (i) { i.remove(); });
-        var img = document.createElement('img');
-        img.src = ev.target.result;
-        dropZone.querySelector('[data-icon]').style.display = 'none';
-        dzLabel.style.display = 'none';
-        dropZone.appendChild(img);
-      };
-      reader.readAsDataURL(f);
-    });
-  }
-  document.getElementById('submit-upload').addEventListener('click', function () {
-    var btn = this;
-    if (!selectedFile) { upMsg('Pick a photo first.', true); return; }
+  $('up').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = $('up-send');
+    if (btn.disabled) return;
+    if (!picked) { say('Choose a photo first.', true); return; }
     btn.disabled = true;
-    upMsg('Uploading…', false);
-    downscale(selectedFile, 1600, 0.85).then(function (dataUrl) {
+    say('Sending…');
+    shrink(picked).then(function (image) {
       return fetch('/api/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: document.getElementById('up-name').value.trim(),
-          where: document.getElementById('up-where').value.trim(),
-          image: dataUrl
-        })
+        body: JSON.stringify({ name: $('up-name').value.trim(), where: $('up-where').value.trim(), image: image })
       });
-    }).then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
-      .then(function (res) {
-        if (res.status === 200 && res.j.ok) {
-          document.getElementById('upload-form').hidden = true;
-          document.getElementById('upload-success').hidden = false;
-          mountIcons(document.getElementById('upload-success'));
-        } else {
-          upMsg((res.j.error || 'Upload failed.') + (res.j.detail ? ' — ' + res.j.detail : ''), true);
-        }
-      })
-      .catch(function () { upMsg('Network error — try again.', true); })
-      .then(function () { btn.disabled = false; });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok || !j.ok) { say((j.error || "That didn't go through.") + ' Try again in a minute.', true); return; }
+        $('up-form').hidden = true;
+        $('up-done').hidden = false;
+        $('done-h').focus();
+      });
+    }).catch(function (err) {
+      say(err.message === 'unreadable' ? "I can't open that photo. Try a JPEG or a screenshot of it."
+        : "That didn't send. Check your connection and try again.", true);
+    }).then(function () { btn.disabled = false; });
   });
-
-  // ── Go ───────────────────────────────────────────────────────────
-  mountIcons(document);
 })();
 </script>
+<noscript><p style="padding:24px;font-weight:700">Turn on JavaScript to see the photos, or find them on Instagram: @dug3fresh</p></noscript>
 </body>
 </html>

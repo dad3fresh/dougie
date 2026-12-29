@@ -57,10 +57,12 @@ icon and opens full-screen like an app.
 3. Tap **Use my current location** → allow location → it fills in your city
    (edit if you like).
 4. Choose **LIVE** or **ON THE MOVE**.
-5. (Optional) Set **Live badge text** — the words on the badge when you're LIVE
-   (e.g. "LIVE IN DENVER"). It's prefilled with the current text; leave it as-is
-   to keep it. The default lives in `content.js` (`config.liveLabel`).
-6. Tap **Check In**. Your site updates in ~30s.
+5. (Optional) Set the **Extra line** — a few words under the city when you're
+   LIVE. It's saved as `liveLabel` and prefilled with the current text. The page
+   ignores anything starting with "Live" (like "Live in Denver, CO"), because the
+   city is already written on the sticker and old text would outlast a move.
+6. Tap **Check In**. Your site updates in ~30s. If you don't check in for 14
+   days, the sticker switches to "Last seen in" with the date by itself.
 
 "Forget PIN on this device" clears the stored PIN (e.g. if you mistype it or
 lend someone the phone).

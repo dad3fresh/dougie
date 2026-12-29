@@ -40,7 +40,7 @@ from setup.
 | 3 | **Get Details of Locations** | Detail: **Country** · rename result → `CountryName` |
 | 4 | **Text** | `CityName, CountryName` (insert both variables, comma-space between) |
 | 5 | **Ask for Input** | Type: **Text** · Prompt: `Confirm your location` · **Default Value:** the Text from step 4 · rename result → `Location` |
-| 6 | **Choose from Menu** *(optional live toggle)* | Two items: **LIVE IN ASIA** → add **Text** `true`; **ON THE MOVE** → add **Text** `false`. Rename result → `LiveFlag` |
+| 6 | **Choose from Menu** *(optional live toggle)* | Two items: **LIVE** → add **Text** `true`; **ON THE MOVE** → add **Text** `false`. Rename result → `LiveFlag` |
 | 7 | **Format Date** (Current Date) | Format: `yyyy-MM-dd` · rename result → `Today` |
 | 8 | **Text** (new file contents) | `{"city":"Location","live":LiveFlag,"updated":"Today"}` — insert `Location`, `LiveFlag`, `Today` as variables |
 | 9 | **Base64 Encode** | Encode the Text from step 8 · **Line Breaks: None** · rename result → `ContentB64` |
@@ -81,8 +81,8 @@ genuine one-tap update.
 
 1. Tap the shortcut → confirm the GPS-detected city → let it run.
 2. On github.com, `location.json` should show the new city and a fresh commit.
-3. Vercel auto-deploys (~20–30s). Reload your live site — the hero location and
-   badge update (the page fetches `location.json` fresh, no caching).
+3. Vercel auto-deploys (~20–30s). Reload your live site — the location sticker
+   updates (the page fetches `location.json` fresh, no caching).
 
 ---
 
@@ -108,9 +108,10 @@ The shortcut writes this shape to [`location.json`](location.json):
 { "city": "Chiang Mai, Thailand", "live": true, "updated": "2026-08-21" }
 ```
 
-- `city` — shown in the hero location chip.
-- `live` — `true` → pink "LIVE IN ASIA" badge; `false` → amber "ON THE MOVE".
-- `updated` — for your own reference; the page ignores it.
+- `city` — written on the location sticker at the top.
+- `live` — `true` → "Right now I'm in"; `false` → "On the move from".
+- `updated` — the date you checked in. After 14 days the page says "Last seen
+  in" with this date, until the next check-in.
 
 If `location.json` is ever missing or unreachable, the page falls back to
 `config.currentLocation` / `config.isLive` in [`content.js`](content.js).
