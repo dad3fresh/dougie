@@ -8,7 +8,7 @@
 
 <!-- Add-to-home-screen (PWA) -->
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="theme-color" content="#12b873">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Check-In">
@@ -16,245 +16,380 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700&family=Dela+Gothic+One&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
 
 <style>
+  /* Same look as the main page: see DESIGN.md. */
   :root{
-    --bg:#0a0a0c; --bg2:#131316; --card:#18181c; --line:#26262c;
-    --pink:#ff2ec4; --cyan:#00f0ff; --amber:#ff9c3d;
-    --text:#f5f5f2; --muted:#9c9ca6;
-    --fd:'Anton', Impact, sans-serif;
-    --fb:'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --wall:#12b873; --ink:#07150e; --paper:#fff;
+    --yellow:#ffe11f; --blue:#1f35e0; --pink:#ff5cab; --edge:#5d7b6c;
+    --display:'Dela Gothic One', 'Arial Black', sans-serif;
+    --marker:'Sedgwick Ave Display', 'Comic Sans MS', cursive;
+    --body:'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --stuck:0 1px 1px rgba(3,42,24,.4), 0 7px 16px rgba(3,42,24,.26);
   }
   *{box-sizing:border-box}
-  body{
-    margin:0; background:var(--bg); color:var(--text); font-family:var(--fb);
-    min-height:100vh; min-height:100dvh; -webkit-font-smoothing:antialiased;
-    display:flex; align-items:flex-start; justify-content:center;
-    padding:max(24px, env(safe-area-inset-top)) 20px 40px;
-  }
-  .app{width:100%; max-width:420px; margin-top:6vh}
-  .brand{font-family:var(--fd); font-size:30px; letter-spacing:.5px; text-align:center; margin:0 0 4px}
-  .brand span{color:var(--pink)}
-  .sub{color:var(--muted); font-size:13px; text-align:center; margin:0 0 26px}
-
-  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; display:flex; flex-direction:column; gap:16px}
-  label{font-size:12px; font-weight:700; letter-spacing:1.5px; color:var(--muted); text-transform:uppercase}
-  input[type=text], input[type=password]{
-    width:100%; background:var(--bg2); border:1px solid var(--line); border-radius:12px;
-    padding:15px 16px; color:var(--text); font-family:var(--fb); font-size:17px;
-  }
-  input:focus{outline:none; border-color:var(--pink)}
-  .field{display:flex; flex-direction:column; gap:8px}
-  .hint{font-size:12px; color:var(--muted); letter-spacing:0; text-transform:none; font-weight:400}
-
-  button{cursor:pointer; font-family:var(--fb); font-weight:700; border-radius:12px; border:1px solid transparent; transition:box-shadow .18s, transform .12s, background .18s, border-color .18s}
-  button:active{transform:translateY(1px)}
-  .btn-primary{background:var(--pink); color:var(--bg); font-size:17px; padding:16px; width:100%}
-  .btn-primary:hover{box-shadow:0 0 26px rgba(255,46,196,.5)}
-  .btn-primary:disabled{opacity:.5; cursor:default; box-shadow:none}
-  .btn-ghost{background:var(--bg2); color:var(--text); border-color:var(--line); font-size:15px; padding:14px 16px; width:100%; display:flex; align-items:center; justify-content:center; gap:10px}
-  .btn-ghost:hover{border-color:var(--cyan)}
-  .btn-ghost svg{width:18px; height:18px; color:var(--cyan)}
-
-  /* Live toggle */
-  .seg{display:flex; gap:8px}
-  .seg button{flex:1; padding:14px 8px; font-size:13px; letter-spacing:.5px; background:var(--bg2); color:var(--muted); border:1px solid var(--line)}
-  .seg button[aria-pressed=true]{color:var(--bg)}
-  .seg button.live[aria-pressed=true]{background:var(--pink); border-color:var(--pink)}
-  .seg button.move[aria-pressed=true]{background:var(--amber); border-color:var(--amber)}
-
-  .msg{font-size:14px; text-align:center; min-height:20px; margin:2px 0 0}
-  .msg.ok{color:var(--cyan)}
-  .msg.err{color:#ff6b6b}
-  .msg.busy{color:var(--muted)}
-
-  .foot{text-align:center; margin-top:18px}
-  .foot a{color:var(--muted); font-size:12px; text-decoration:none; cursor:pointer}
-  .foot a:hover{color:var(--text)}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0; min-height:100vh; min-height:100dvh; background:var(--wall); color:var(--ink); font:500 17px/1.45 var(--body);
+    overflow-x:clip; -webkit-font-smoothing:antialiased;
+    padding:calc(20px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom))}
+  ::selection{background:var(--yellow); color:var(--ink)}
+  h1,p{margin:0}
   [hidden]{display:none !important}
+  svg{display:block; flex:none; width:20px; height:20px}
+  button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  :focus-visible{outline:3px solid var(--ink); outline-offset:3px}
+
+  .app{width:100%; max-width:440px; margin:0 auto}
+  h1{font:400 clamp(34px,10vw,44px)/1.05 var(--display); letter-spacing:-.015em; text-align:center}
+
+  /* The location sticker, exactly as the main page shows it. */
+  .tag{width:max-content; min-width:210px; max-width:100%; margin:22px auto 0; padding:5px; border-radius:16px; background:var(--paper);
+    box-shadow:var(--stuck); transform:rotate(-2.5deg); text-align:center; -webkit-user-select:text; user-select:text}
+  .tag-in{border-radius:12px; overflow:hidden; background:var(--blue); color:var(--paper)}
+  .tag-line{display:flex; align-items:center; justify-content:center; gap:8px; padding:7px 14px 6px; font-weight:700; font-size:15px; line-height:1.3}
+  .tag-dot{flex:none; width:10px; height:10px; border-radius:50%; background:var(--yellow)}
+  .tag-city{min-height:52px; padding:9px 14px 10px; background:var(--paper); color:var(--ink); font:400 30px/1.1 var(--marker); overflow-wrap:anywhere; text-wrap:balance}
+  .tag-city.long{font-size:24px}
+  .tag-note{padding:5px 14px 7px; font-size:14px; line-height:1.35; overflow-wrap:anywhere}
+  .which{margin-top:14px; text-align:center; font-size:15px; font-weight:700}
+
+  .panel{display:grid; grid-template-columns:minmax(0,1fr); gap:18px; margin-top:22px; padding:20px; border-radius:22px; background:var(--paper); box-shadow:var(--stuck)}
+  .panel :focus-visible{outline-color:var(--blue)}
+  .row{display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px}
+  .row label, .label{font-size:15px; font-weight:700}
+  .clip{display:flex; margin-right:-10px}
+  .clip button{display:flex; align-items:center; gap:6px; min-height:44px; padding:0 10px; border:0; border-radius:12px; background:none; color:var(--blue); font-size:15px; font-weight:700}
+  .clip button:hover{background:#eceefd}
+  .clip svg{width:17px; height:17px}
+  input{display:block; width:100%; min-height:54px; padding:12px 14px; border:2px solid var(--edge); border-radius:12px; background:#fff; color:var(--ink);
+    font:500 18px var(--body); caret-color:var(--blue); -webkit-user-select:text; user-select:text}
+  input::placeholder{color:#5a7165; opacity:1}
+  input:focus{outline:3px solid var(--blue); outline-offset:1px; border-color:var(--blue)}
+  .hint{margin-top:7px; font-size:14px; color:#2c5a43}
+
+  .gps{display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:52px; margin-top:10px; padding:10px 14px;
+    border:2px solid var(--ink); border-radius:14px; background:none; font-size:16px; font-weight:700}
+  .gps:hover{background:#e4f3eb}
+  .seg{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px}
+  .seg button{min-height:52px; padding:8px; border:2px solid var(--edge); border-radius:14px; background:none; font-size:16px; font-weight:700}
+  .seg button:hover{background:#eceefd}
+  .seg button[aria-pressed=true]{border-color:var(--blue); background:var(--blue); color:var(--paper)}
+  .go{width:100%; min-height:60px; padding:12px 20px; border:0; border-radius:16px; background:var(--pink); font-size:19px; font-weight:700; transition:transform .15s, background-color .15s}
+  .go:hover{background:#ff78ba}
+  .go:active{transform:scale(.98)}
+  button:disabled{opacity:.6; cursor:progress}
+  .msg{scroll-margin:20px; font-size:15px; font-weight:700; text-align:center; overflow-wrap:anywhere}
+  .msg:empty{display:none}
+  .msg.err{color:#b3140f}
+
+  .foot{display:flex; flex-wrap:wrap; justify-content:center; gap:0 22px; margin-top:16px}
+  .foot a, .foot button{display:inline-flex; align-items:center; min-height:44px; padding:0; border:0; background:none; color:inherit; font-size:15px; font-weight:700;
+    text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 </head>
 <body>
-<div class="app">
-  <h1 class="brand"><span>@</span>dougie check-in</h1>
-  <p class="sub">Update where you are on dougiewashere.com</p>
+<main class="app">
+  <h1>Where are you?</h1>
 
-  <!-- PIN gate -->
-  <div class="card" id="pin-card">
-    <div class="field">
-      <label for="pin">Enter your PIN</label>
-      <input type="password" id="pin" inputmode="numeric" autocomplete="off" placeholder="••••">
+  <div id="now" hidden>
+    <div class="tag">
+      <div class="tag-in">
+        <p class="tag-line"><span class="tag-dot" id="tag-dot"></span><span id="tag-line"></span></p>
+        <p class="tag-city" id="tag-city"></p>
+        <p class="tag-note" id="tag-note"></p>
+      </div>
     </div>
-    <button class="btn-primary" id="unlock">Unlock</button>
-    <p class="msg" id="pin-msg"></p>
+    <p class="which" id="which"></p>
   </div>
 
-  <!-- Check-in form -->
-  <div class="card" id="checkin-card" hidden>
-    <button class="btn-ghost" id="gps">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-      Use my current location
-    </button>
+  <!-- PIN gate -->
+  <form class="panel" id="pin-card" novalidate>
+    <div>
+      <div class="row">
+        <label for="pin">Your PIN</label>
+        <span class="clip"><button type="button" data-paste="pin" aria-label="Paste PIN"><svg data-i="paste"></svg>Paste</button></span>
+      </div>
+      <input type="password" id="pin" inputmode="numeric" autocomplete="off" enterkeyhint="go">
+    </div>
+    <p class="msg" id="pin-msg" role="status"></p>
+    <button class="go" type="submit">Unlock</button>
+  </form>
 
-    <div class="field">
-      <label for="city">Where are you?</label>
-      <input type="text" id="city" placeholder="City, Country" autocomplete="off">
+  <!-- Check-in form -->
+  <form class="panel" id="checkin-card" novalidate hidden>
+    <div>
+      <div class="row">
+        <label for="city">City</label>
+        <span class="clip">
+          <button type="button" data-copy="city" aria-label="Copy city" hidden><svg data-i="copy"></svg><span>Copy</span></button>
+          <button type="button" data-paste="city" aria-label="Paste city"><svg data-i="paste"></svg>Paste</button>
+        </span>
+      </div>
+      <input type="text" id="city" placeholder="City, Country" autocomplete="off" maxlength="80" enterkeyhint="done">
+      <button class="gps" id="gps" type="button"><svg data-i="pin"></svg>Use my current location</button>
     </div>
 
-    <div class="field">
-      <label>Status</label>
+    <div role="group" aria-labelledby="status-label">
+      <span class="label" id="status-label">Status</span>
       <div class="seg" id="seg">
-        <button type="button" class="live" data-live="true" aria-pressed="true">LIVE</button>
-        <button type="button" class="move" data-live="false" aria-pressed="false">ON THE MOVE</button>
+        <button type="button" data-live="true" aria-pressed="true">I'm here</button>
+        <button type="button" data-live="false" aria-pressed="false">On the move</button>
       </div>
     </div>
 
-    <div class="field">
-      <label for="livelabel">Extra line (optional)</label>
-      <input type="text" id="livelabel" placeholder="Looking for good coffee" autocomplete="off" maxlength="60">
-      <span class="hint">Shows under the city when you're set to LIVE. Skip the city name here, it's already on the sticker. Leave blank to keep the current one.</span>
+    <div>
+      <div class="row">
+        <label for="line">Extra line</label>
+        <span class="clip">
+          <button type="button" data-copy="line" aria-label="Copy extra line" hidden><svg data-i="copy"></svg><span>Copy</span></button>
+          <button type="button" data-paste="line" aria-label="Paste extra line"><svg data-i="paste"></svg>Paste</button>
+        </span>
+      </div>
+      <input type="text" id="line" placeholder="Looking for good coffee" autocomplete="off" maxlength="60" enterkeyhint="done" aria-describedby="line-hint">
+      <p class="hint" id="line-hint">Optional. It goes under the city.</p>
     </div>
 
-    <button class="btn-primary" id="checkin">Check In</button>
-    <p class="msg" id="msg"></p>
-  </div>
+    <p class="msg" id="msg" role="status"></p>
+    <button class="go" id="checkin" type="submit">Check in</button>
+  </form>
 
-  <div class="foot"><a id="forget" hidden>Forget PIN on this device</a></div>
-</div>
+  <div class="foot">
+    <a href="/">See the site</a>
+    <button id="forget" type="button" hidden>Forget PIN on this device</button>
+  </div>
+</main>
 
 <script>
 (function () {
   "use strict";
   var LS_PIN = 'dougie_checkin_pin';
+  var STALE_DAYS = 14;               // same as staleAfterDays in content.js
+  var $ = function (id) { return document.getElementById(id); };
 
-  var pinCard = document.getElementById('pin-card');
-  var checkinCard = document.getElementById('checkin-card');
-  var pinInput = document.getElementById('pin');
-  var pinMsg = document.getElementById('pin-msg');
-  var cityInput = document.getElementById('city');
-  var seg = document.getElementById('seg');
-  var msg = document.getElementById('msg');
-  var forget = document.getElementById('forget');
+  var ICONS = {
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    copy: '<rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    paste: '<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>'
+  };
+  document.querySelectorAll('svg[data-i]').forEach(function (s) {
+    var a = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2.2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' };
+    for (var k in a) s.setAttribute(k, a[k]);
+    s.innerHTML = ICONS[s.getAttribute('data-i')];
+  });
 
-  var live = true;
+  var live = true, onSite = null, sent = false;
 
-  function setMsg(el, text, kind) {
-    el.textContent = text || '';
-    el.className = 'msg' + (kind ? ' ' + kind : '');
+  function say(id, text, bad) {
+    $(id).textContent = text || '';
+    $(id).className = 'msg' + (bad ? ' err' : '');
+    if (bad) $(id).scrollIntoView({ block: 'nearest' });
   }
 
-  // ── Live toggle ──
+  // The main page never shows these as an extra line, so neither do we.
+  function isDefaultLine(t) { return /^(live\b|on the move$)/i.test(t); }
+
+  // ── The sticker ───────────────────────────────────────────────────
+  // Before you type: what the site says now. After: what it's about to say.
+  function drawSticker() {
+    var city = $('city').value.trim(), editing = !!city;
+    var isLive = live, line = $('line').value.trim(), stale = false;
+    if (!editing) {
+      if (!onSite || !onSite.city) { $('now').hidden = true; return; }
+      city = onSite.city;
+      isLive = onSite.live !== false;
+      line = String((isLive ? onSite.liveLabel : onSite.offLabel) || '').trim();
+      var seen = /^\d{4}-\d{2}-\d{2}/.test(onSite.updated || '') ? new Date(onSite.updated.slice(0, 10) + 'T12:00:00') : null;
+      stale = !!seen && (Date.now() - seen) / 864e5 > STALE_DAYS;
+      if (stale) line = seen.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+    if (!stale && isDefaultLine(line)) line = '';
+    $('now').hidden = false;
+    $('tag-dot').hidden = stale || !isLive;
+    $('tag-line').textContent = stale ? 'Last seen in' : isLive ? "Right now I'm in" : 'On the move from';
+    $('tag-city').textContent = city;
+    $('tag-city').classList.toggle('long', city.length > 18);
+    $('tag-note').textContent = line;
+    $('tag-note').hidden = !line;
+    $('which').textContent = !editing ? 'On your site now' : sent ? 'Going up in about 30 seconds' : 'What people will see';
+  }
+
+  function changed() {
+    sent = false;
+    say('msg', '');
+    $('line-hint').textContent = isDefaultLine($('line').value.trim())
+      ? 'Lines that start with "Live" don\'t show on the site. Try different words.'
+      : 'Optional. It goes under the city.';
+    document.querySelectorAll('[data-copy]').forEach(function (b) { b.hidden = !$(b.getAttribute('data-copy')).value.trim(); });
+    drawSticker();
+  }
+  $('city').addEventListener('input', changed);
+  $('line').addEventListener('input', changed);
+
   function setLive(val) {
     live = !!val;
-    seg.querySelectorAll('button').forEach(function (x) {
+    $('seg').querySelectorAll('button').forEach(function (x) {
       x.setAttribute('aria-pressed', String((x.getAttribute('data-live') === 'true') === live));
     });
   }
-  seg.addEventListener('click', function (e) {
+  $('seg').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-live]');
     if (!b) return;
     setLive(b.getAttribute('data-live') === 'true');
+    changed();
   });
 
-  // ── PIN gate (client-side gate only; the PIN is really checked by the server) ──
-  function showCheckin() {
-    pinCard.hidden = true;
-    checkinCard.hidden = false;
-    forget.hidden = false;
-    prefill();
-  }
-  // Pull the current location.json so the form reflects what's live now:
-  // the live/on-the-move toggle and the existing badge text.
-  function prefill() {
-    fetch('/location.json?cb=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) {
-        if (!j) return;
-        if (typeof j.live === 'boolean') setLive(j.live);
-        if (j.liveLabel) document.getElementById('livelabel').value = j.liveLabel;
-      })
-      .catch(function () {});
-  }
-  function currentPin() { return localStorage.getItem(LS_PIN) || pinInput.value; }
+  // ── Copy and paste ────────────────────────────────────────────────
+  // Copied text often has line breaks in it (maps, notes): keep it to one line.
+  function tidy(t) { return t.trim().replace(/\s*,?\s*[\r\n]+\s*/g, ', ').replace(/\s+/g, ' '); }
 
-  document.getElementById('unlock').addEventListener('click', function () {
-    var v = pinInput.value.trim();
-    if (!v) { setMsg(pinMsg, 'Enter your PIN.', 'err'); return; }
+  function putIn(input, text) {
+    var max = input.maxLength > 0 ? input.maxLength : Infinity;
+    input.value = text.slice(0, max);
+    if (input.id !== 'pin') changed();
+    if (text.length > max) say('msg', 'That was too long, so I cut it to ' + max + ' characters.', true);
+  }
+
+  // Pasting by hand into the box: tidy it too when it has line breaks.
+  ['city', 'line'].forEach(function (id) {
+    $(id).addEventListener('paste', function (e) {
+      var t = e.clipboardData && e.clipboardData.getData('text');
+      if (!t || !/[\r\n]/.test(t.trim())) return;
+      e.preventDefault();
+      var a = this.selectionStart, b = this.selectionEnd;
+      putIn(this, this.value.slice(0, a) + tidy(t) + this.value.slice(b));
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    var p = e.target.closest('[data-paste]'), c = e.target.closest('[data-copy]');
+    if (p) {
+      var into = $(p.getAttribute('data-paste')), where = into.id === 'pin' ? 'pin-msg' : 'msg';
+      var byHand = function () { into.focus(); say(where, 'Your phone didn\'t let me paste. Hold your finger on the box and tap Paste.', true); };
+      if (!navigator.clipboard || !navigator.clipboard.readText) { byHand(); return; }
+      navigator.clipboard.readText().then(function (t) {
+        t = tidy(t || '');
+        if (!t) { say(where, 'There\'s no text copied yet.', true); return; }
+        say(where, '');
+        putIn(into, t);
+      }).catch(byHand);
+    }
+    if (c) {
+      var from = $(c.getAttribute('data-copy')), word = c.querySelector('span');
+      var done = function () { word.textContent = 'Copied'; setTimeout(function () { word.textContent = 'Copy'; }, 1600); };
+      var old = function () {
+        from.focus(); from.setSelectionRange(0, from.value.length);
+        if (document.execCommand('copy')) done(); else say('msg', 'Your phone didn\'t let me copy. It\'s selected, so tap Copy in the menu.', true);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(from.value.trim()).then(done).catch(old);
+      else old();
+    }
+  });
+
+  // ── PIN gate (client-side only; the server really checks the PIN) ──
+  function showCheckin() {
+    $('pin-card').hidden = true;
+    $('checkin-card').hidden = false;
+    $('forget').hidden = false;
+  }
+  function showPin(why) {
+    localStorage.removeItem(LS_PIN);
+    $('checkin-card').hidden = true;
+    $('pin-card').hidden = false;
+    $('forget').hidden = true;
+    $('pin').value = '';
+    say('pin-msg', why, !!why);
+    $('pin').focus();
+  }
+  $('pin-card').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('pin').value.trim();
+    if (!v) { say('pin-msg', 'Enter your PIN.', true); return; }
     localStorage.setItem(LS_PIN, v);
-    setMsg(pinMsg, '');
+    say('pin-msg', '');
     showCheckin();
   });
-  pinInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('unlock').click(); });
-
-  forget.addEventListener('click', function () {
-    localStorage.removeItem(LS_PIN);
-    checkinCard.hidden = true;
-    pinCard.hidden = false;
-    forget.hidden = true;
-    pinInput.value = '';
-    pinInput.focus();
-  });
-
-  // Skip the PIN screen if we've stored one before.
+  $('forget').addEventListener('click', function () { showPin(''); });
   if (localStorage.getItem(LS_PIN)) showCheckin();
 
-  // ── GPS → reverse geocode ──
-  document.getElementById('gps').addEventListener('click', function () {
-    if (!navigator.geolocation) { setMsg(msg, 'This device has no location support.', 'err'); return; }
-    setMsg(msg, 'Getting your location…', 'busy');
+  // What the site says now: fills the sticker, the status and the extra line.
+  fetch('/location.json?cb=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j) return;
+      onSite = j;
+      if (!$('city').value && !$('line').value) {
+        if (typeof j.live === 'boolean') setLive(j.live);
+        var line = String((live ? j.liveLabel : j.offLabel) || '').trim();
+        if (!isDefaultLine(line)) $('line').value = line;
+        changed();
+      } else drawSticker();
+    })
+    .catch(function () {});
+
+  // ── GPS → city name ───────────────────────────────────────────────
+  $('gps').addEventListener('click', function () {
+    var gps = this;
+    if (!navigator.geolocation) { say('msg', 'This device can\'t share its location. Type your city instead.', true); return; }
+    gps.disabled = true;
+    say('msg', 'Finding you…');
     navigator.geolocation.getCurrentPosition(function (pos) {
       var lat = pos.coords.latitude, lng = pos.coords.longitude;
       // Free, keyless reverse geocoder (client-side).
       fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lng + '&localityLanguage=en')
         .then(function (r) { return r.json(); })
         .then(function (j) {
-          var place = j.city || j.locality || j.principalSubdivision || '';
-          var country = j.countryName || '';
-          var val = [place, country].filter(Boolean).join(', ');
-          cityInput.value = val || (lat.toFixed(3) + ', ' + lng.toFixed(3));
-          setMsg(msg, val ? 'Found you — edit if needed, then Check In.' : 'Got coordinates — type your city.', 'ok');
+          var val = [j.city || j.locality || j.principalSubdivision || '', j.countryName || ''].filter(Boolean).join(', ');
+          if (!val) throw new Error('no name');
+          // The lookup drops the accents. Put them back for home.
+          val = val.replace(/^Da Nang\b/, 'Đà Nẵng').replace(/Viet Nam$/, 'Vietnam');
+          putIn($('city'), val);
+          say('msg', 'Found you. Change it if it\'s off, then check in.');
         })
-        .catch(function () {
-          cityInput.value = lat.toFixed(3) + ', ' + lng.toFixed(3);
-          setMsg(msg, 'Could not name the place — type your city.', 'err');
-        });
+        .catch(function () { say('msg', 'I couldn\'t work out the city name. Type it in.', true); })
+        .then(function () { gps.disabled = false; });
     }, function (err) {
-      setMsg(msg, err.code === 1 ? 'Location permission denied — type your city instead.' : 'Could not get location — type it in.', 'err');
+      gps.disabled = false;
+      say('msg', err.code === 1 ? 'Location is turned off for this page. Type your city instead.' : 'I couldn\'t find you. Type your city instead.', true);
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   });
 
-  // ── Check in ──
-  var btn = document.getElementById('checkin');
-  btn.addEventListener('click', function () {
-    var city = cityInput.value.trim();
-    if (!city) { setMsg(msg, 'Add your city first.', 'err'); return; }
-    var pin = currentPin();
-    if (!pin) { setMsg(msg, 'Missing PIN — unlock again.', 'err'); return; }
+  // ── Check in ──────────────────────────────────────────────────────
+  $('checkin-card').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = $('checkin');
+    if (btn.disabled) return;
+    var city = $('city').value.trim(), line = $('line').value.trim();
+    if (!city) { say('msg', 'Add your city first.', true); $('city').focus(); return; }
+    var pin = localStorage.getItem(LS_PIN) || $('pin').value.trim();
+    if (!pin) { showPin('Enter your PIN again.'); return; }
 
-    var liveLabel = document.getElementById('livelabel').value.trim();
-
+    // The server keeps the old line when it gets an empty one. Sending the
+    // default wording (which the main page doesn't show) is how a line is cleared.
+    var here = 'Live in ' + city, moving = 'On the move';
     btn.disabled = true;
-    setMsg(msg, 'Checking in…', 'busy');
+    btn.textContent = 'Checking in…';
+    say('msg', '');
     fetch('/api/checkin', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pin: pin, city: city, live: live, liveLabel: liveLabel })
+      body: JSON.stringify({ pin: pin, city: city, live: live, liveLabel: (live && line) || here, offLabel: (!live && line) || moving })
     })
-      .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (res) {
         if (res.status === 200 && res.j.ok) {
-          setMsg(msg, '✓ Checked in to ' + res.j.city + '. Live in ~30s.', 'ok');
+          sent = true;
+          drawSticker();
+          say('msg', 'You\'re checked in to ' + res.j.city + '.');
         } else if (res.status === 401) {
-          localStorage.removeItem(LS_PIN);
-          setMsg(msg, 'Wrong PIN. Tap "Forget PIN" and try again.', 'err');
+          showPin('That PIN is wrong. Try again, your city is still here.');
         } else {
-          var detail = res.j.detail ? ' — ' + res.j.detail : '';
-          setMsg(msg, (res.j.error || 'Something went wrong.') + detail, 'err');
+          say('msg', (res.j.error || 'Something went wrong.') + (res.j.detail ? ' ' + res.j.detail : '') + ' Try again in a minute.', true);
         }
       })
-      .catch(function () { setMsg(msg, 'Network error — try again.', 'err'); })
-      .then(function () { btn.disabled = false; });
+      .catch(function () { say('msg', 'That didn\'t send. Check your connection and try again.', true); })
+      .then(function () { btn.disabled = false; btn.textContent = 'Check in'; });
   });
 })();
 </script>

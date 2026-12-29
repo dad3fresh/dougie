@@ -55,12 +55,13 @@ icon and opens full-screen like an app.
 1. Tap the **Check-In** icon.
 2. First time only: enter your PIN (remembered on the device afterward).
 3. Tap **Use my current location** → allow location → it fills in your city
-   (edit if you like).
-4. Choose **LIVE** or **ON THE MOVE**.
-5. (Optional) Set the **Extra line** — a few words under the city when you're
-   LIVE. It's saved as `liveLabel` and prefilled with the current text. The page
-   ignores anything starting with "Live" (like "Live in Denver, CO"), because the
-   city is already written on the sticker and old text would outlast a move.
+   (edit if you like). Or tap **Paste** to drop in text you copied.
+4. Choose **I'm here** or **On the move**.
+5. (Optional) Set the **Extra line** — a few words under the city. It's saved as
+   `liveLabel` (I'm here) or `offLabel` (On the move). Empty means no line: the
+   page then saves the default wording, which the main page doesn't show. The
+   main page also skips anything starting with "Live".
+   The sticker at the top shows what people will see before you send it.
 6. Tap **Check In**. Your site updates in ~30s. If you don't check in for 14
    days, the sticker switches to "Last seen in" with the date by itself.
 

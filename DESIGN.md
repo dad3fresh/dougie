@@ -64,7 +64,7 @@ components:
 
 # Design System: Dougie Was Here
 
-Covers the main page. The private pages (`/checkin`, `/post`, `/moderate`) still use their own black, pink and cyan interface.
+Covers the main page and `/checkin`. `/post` and `/moderate` still use their own black, pink and cyan interface.
 
 ## Overview
 **Creative North Star: "The Sticker Wall"**
